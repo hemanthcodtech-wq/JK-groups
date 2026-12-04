@@ -20,9 +20,11 @@ const catalogues = [
   {
     id: 1,
     title: 'Doors & Frames Catalog',
-    subtitle: 'Premium Teak & Solid Wood Doors',
+    subtitle: 'Premium Teak, Pooja & Solid Wood Doors',
     year: '2024',
     pages: 'Main Catalogue',
+    description: 'Our flagship compendium showcasing solid A-grade teak main doors, Vastu-compliant carved Pooja mandir doors, matching wooden chowkhats, and custom architectural profiles.',
+    highlights: ['Main Entrance & Villa Teak Designs', 'Carved Pooja & Double-Leaf Doors', 'Standard & Custom Frame Profiles'],
     pdf: pdf1,
     accent: '#c8a96e',
     cover: catImg1,
@@ -33,6 +35,8 @@ const catalogues = [
     subtitle: 'Modern Luxury Leather-Style Doors',
     year: '2024',
     pages: 'Leather Series',
+    description: 'Signature contemporary doors featuring embossed leather-inspired textures, metallic accents, and bold geometric compositions crafted for modern bedrooms and suites.',
+    highlights: ['Embossed Textured Panels', 'Contemporary Metallic & Dual-Tone Styles', 'Ready-to-Install Factory Finishes'],
     pdf: pdf3,
     accent: '#a0856a',
     cover: catImg2,
@@ -43,16 +47,20 @@ const catalogues = [
     subtitle: 'Contemporary Laminate Finishes',
     year: '2024',
     pages: 'Laminate Series',
+    description: 'A curated library of 1mm decorative HPL laminate sheets, suede solids, wood-grain patterns, and designer laminate door models for homes, apartments, and offices.',
+    highlights: ['Suede, Matte & Wood-Grain Textures', 'Scratch & Stain Resistant HPL Options', 'Color-Matched Interior Door & Sheet Codes'],
     pdf: pdf4,
     accent: '#8b6f5e',
     cover: catImg3,
   },
   {
     id: 4,
-    title: 'Doors & Frames Catalog',
-    subtitle: 'Premium Carved Wooden Entrances',
+    title: 'Premium Carved Doors Catalog',
+    subtitle: 'Bespoke Carved Wooden Entrances',
     year: '2024',
     pages: 'Premium Series',
+    description: 'High-relief traditional and neo-classical carved timber doors featuring intricate floral, lotus, temple, and architectural border detailing for landmark residences.',
+    highlights: ['Deep Hand-Carved & CNC Detailing', '35mm & 45mm Heavy-Duty Thicknesses', 'Natural Oil, Satin & Gloss PU Polishes'],
     pdf: pdf2,
     accent: '#7a6455',
     cover: catImg4,
@@ -495,6 +503,119 @@ const Catalogue = () => {
           >
             Click any catalogue to open a full-screen preview · All catalogues available to download
           </motion.p>
+
+          {/* ─── Catalogue Directory & Details ─── */}
+          <div style={{ marginTop: '5rem', paddingTop: '4rem', borderTop: '1px solid rgba(200,169,110,0.25)' }}>
+            <div style={{ marginBottom: '2.5rem' }}>
+              <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', letterSpacing: '4px', textTransform: 'uppercase', color: '#c8a96e', marginBottom: '0.6rem', fontWeight: 600 }}>
+                Edition Guide
+              </p>
+              <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.6rem, 3.5vw, 2.3rem)', color: '#1c1510', margin: 0 }}>
+                Inside Each Catalogue
+              </h3>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))', gap: '1.5rem' }}>
+              {catalogues.map((cat, idx) => (
+                <motion.div
+                  key={cat.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: idx * 0.08 }}
+                  style={{
+                    background: '#fff',
+                    border: '1px solid rgba(200,169,110,0.25)',
+                    borderRadius: '6px',
+                    padding: '1.8rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                  }}
+                >
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.68rem', letterSpacing: '2px', textTransform: 'uppercase', color: '#b08b4f', fontWeight: 700, marginBottom: '0.4rem' }}>
+                    {romanNumerals[idx]} · {cat.pages}
+                  </span>
+                  <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.2rem', color: '#1c1510', marginBottom: '0.6rem' }}>
+                    {cat.title}
+                  </h4>
+                  <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.86rem', color: '#5c4d3c', lineHeight: 1.7, marginBottom: '1rem' }}>
+                    {cat.description}
+                  </p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.4rem', flexGrow: 1 }}>
+                    {cat.highlights.map((h) => (
+                      <li key={h} style={{ fontSize: '0.82rem', color: '#3b2f24', marginBottom: '0.4rem', display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
+                        <span style={{ color: '#c8a96e' }}>✦</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <button
+                      onClick={() => setSelected(cat)}
+                      style={{
+                        flex: 1,
+                        padding: '0.65rem 1rem',
+                        background: '#1c1510',
+                        color: '#c8a96e',
+                        border: 'none',
+                        borderRadius: '3px',
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        letterSpacing: '1.2px',
+                        textTransform: 'uppercase',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Preview PDF
+                    </button>
+                    <a
+                      href={cat.pdf}
+                      download
+                      style={{
+                        padding: '0.65rem 1rem',
+                        border: '1px solid rgba(200,169,110,0.5)',
+                        color: '#1c1510',
+                        borderRadius: '3px',
+                        textDecoration: 'none',
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        letterSpacing: '1px',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      ↓ Save
+                    </a>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* ─── Specification Guide ─── */}
+          <div style={{ marginTop: '4rem', background: '#fff', border: '1px solid rgba(200,169,110,0.25)', borderRadius: '8px', padding: '2.5rem' }}>
+            <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', letterSpacing: '4px', textTransform: 'uppercase', color: '#c8a96e', marginBottom: '0.5rem', fontWeight: 600 }}>
+              Ordering Checklist
+            </p>
+            <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.4rem, 3vw, 2rem)', color: '#1c1510', marginBottom: '1.5rem' }}>
+              How to Specify Your Door Order
+            </h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1.5rem' }}>
+              {[
+                { num: '01', title: 'Design Code & Series', note: 'Share the design code from any catalogue PDF along with the door material (Teak, Veneer, Laminate, Micro-Coated, or WPC).' },
+                { num: '02', title: 'Masonry Opening Size', note: 'Provide finished height and width per room (e.g., 7ft x 3ft main/bedroom, 7ft x 2.5ft bathroom) plus wall thickness for frames.' },
+                { num: '03', title: 'Thickness & Swing', note: 'Choose standard 30mm–45mm shutter thickness and specify left-hand or right-hand swing for pre-mortised hardware prep.' },
+                { num: '04', title: 'Finish & Hardware', note: 'Select natural teak oil, matte/gloss PU, laminate texture, or raw ready-to-polish delivery, plus matching locks and handles.' },
+              ].map((step) => (
+                <div key={step.num}>
+                  <span style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.4rem', fontWeight: 700, color: '#c8a96e' }}>{step.num}</span>
+                  <h4 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.92rem', color: '#1c1510', margin: '0.4rem 0' }}>{step.title}</h4>
+                  <p style={{ fontSize: '0.84rem', color: '#5c4d3c', lineHeight: 1.65, margin: 0 }}>{step.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 

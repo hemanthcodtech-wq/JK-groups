@@ -1,5 +1,6 @@
 import AnimatedPage from "../components/AnimatedPage";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import Typewriter from "../components/Typewriter";
 
 const IconFactory = () => (
@@ -354,6 +355,51 @@ const WhyJKGroup = () => (
           of experience, the precision of modern machinery, and the care of
           skilled artisans who take pride in their craft.
         </motion.p>
+      </div>
+    </section>
+
+    {/* Door Comparison Guide */}
+    <section style={{ padding: "5rem var(--px-main)", backgroundColor: "#fff" }}>
+      <div style={{ maxWidth: "1150px", margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+          <p style={{ fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "3px", color: "var(--primary-orange)", marginBottom: "0.5rem", fontWeight: 600 }}>
+            Choosing the Right Door
+          </p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.7rem, 3.8vw, 2.4rem)", color: "var(--primary-blue)", marginBottom: "0.6rem" }}>
+            Compare Our Door Ranges
+          </h2>
+          <p style={{ color: "var(--text-light)", maxWidth: "600px", margin: "0 auto", fontSize: "0.94rem", lineHeight: 1.7 }}>
+            A quick guide to help homeowners, architects, and builders select the ideal door for each room.
+          </p>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "1.5rem" }}>
+          {[
+            { name: "Teak & Pooja Doors", bestFor: "Main Entrances & Mandirs", highlight: "A-Grade Solid Seasoned Teak", warranty: "10-Year Warranty", to: "/products/2" },
+            { name: "Veneer Doors", bestFor: "Bedrooms & Executive Suites", highlight: "Natural Book-Matched Timber Grain", warranty: "7-Year Warranty", to: "/products/3" },
+            { name: "Laminate & Micro-Coated", bestFor: "Apartments & High-Traffic Rooms", highlight: "Scratch-Resistant & Zero Polish", warranty: "5-Year Warranty", to: "/products/4" },
+            { name: "WPC Doors & Frames", bestFor: "Bathrooms, Balconies & Wet Areas", highlight: "100% Waterproof & Termite Proof", warranty: "10-Year Warranty", to: "/products/8" },
+          ].map((item) => (
+            <div key={item.name} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "1.8rem", display: "flex", flexDirection: "column" }}>
+              <h3 style={{ fontFamily: "'Playfair Display', serif", color: "var(--primary-blue)", fontSize: "1.15rem", marginBottom: "0.6rem" }}>{item.name}</h3>
+              <p style={{ fontSize: "0.84rem", color: "var(--text-dark)", fontWeight: 600, marginBottom: "0.35rem" }}>Best for: {item.bestFor}</p>
+              <p style={{ fontSize: "0.86rem", color: "var(--text-light)", lineHeight: 1.6, marginBottom: "0.75rem", flexGrow: 1 }}>{item.highlight}</p>
+              <p style={{ fontSize: "0.78rem", color: "var(--primary-orange)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "1px", marginBottom: "1rem" }}>{item.warranty}</p>
+              <Link to={item.to} style={{ color: "var(--primary-blue)", fontWeight: 700, fontSize: "0.84rem", textDecoration: "none", fontFamily: "'Montserrat', sans-serif" }}>
+                View Specifications →
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ textAlign: "center", marginTop: "3.5rem", display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
+          <Link to="/products" className="btn btn-orange" style={{ textDecoration: "none" }}>
+            Explore All Products →
+          </Link>
+          <Link to="/contact" className="btn btn-outline" style={{ textDecoration: "none" }}>
+            Talk to Our Experts
+          </Link>
+        </div>
       </div>
     </section>
   </AnimatedPage>

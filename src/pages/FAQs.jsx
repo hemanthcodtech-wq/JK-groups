@@ -6,35 +6,51 @@ import Typewriter from "../components/Typewriter";
 const faqs = [
   {
     q: "What types of doors does JK Group manufacture?",
-    a: "We manufacture a wide range of doors including Teak Wood Doors, Veneer Doors, Laminate Doors, WPC (Wood-Plastic Composite) Doors, and matching Door Frames. We also supply Marine Plywood and door hardware.",
+    a: "We manufacture a complete range of doors including Solid Teak Wood Doors, Vastu-compliant Carved Pooja Doors, Natural Veneer Doors, High-Pressure Laminate (HPL) Doors, Micro Coated Doors, Factory Primer Doors, PVC Memran Doors, and 100% Waterproof WPC Doors & Frames. We also supply Wooden Frames, IS-certified Plywood, Block Boards, Decorative Laminates, and Architectural Hardware.",
   },
   {
-    q: "Do you offer custom sizes and designs?",
-    a: "Yes. Custom manufacturing is one of our core strengths. We can produce doors and frames in non-standard sizes, custom profiles, and bespoke finishes to match your architectural requirements.",
+    q: "Do you offer custom sizes, thicknesses, and designs?",
+    a: "Yes. Custom manufacturing is one of our core strengths. We build doors in standard and non-standard opening sizes, custom shutter thicknesses (30mm, 32mm, 35mm, 38mm, 40mm, 45mm), bespoke wall-thickness wooden frames, CNC-grooved patterns, and custom polish shades.",
+  },
+  {
+    q: "Do you craft custom Pooja / Mandir doors as per Vastu?",
+    a: "Yes. Our Pooja Doors are manufactured from seasoned teak wood with traditional Om and Lotus carvings, warm ambient light slits, acoustic pure brass temple bells, and Vastu-aligned single-leaf or double-leaf shutter proportions.",
   },
   {
     q: "How long has JK Group been in business?",
-    a: "JK Group was established in 2006 in Bengaluru. We have over 18 years of experience in premium door and frame manufacturing, serving thousands of residential and commercial clients.",
+    a: "JK Group was established in 2006 in Bengaluru. With over 18 years of dedicated door and frame manufacturing experience under our brands JK Doors, Rudra Doors, and Isha Doors, we have served over 5,000 residential and commercial clients.",
   },
   {
     q: "Are your products termite and moisture resistant?",
-    a: "Our WPC doors are 100% waterproof and termite-proof. Our teak wood doors are naturally resistant to moisture and termites due to the inherent oil content of teak. All products undergo quality treatment before dispatch.",
+    a: "Our WPC doors and frames are 100% waterproof, termite-proof, and borer-proof—making them ideal for bathrooms, balconies, and wet areas. Our solid teak doors resist moisture and termites naturally due to rich teak oleoresins, and all engineered wood cores undergo kiln seasoning and anti-termite treatment.",
   },
   {
     q: "What warranty do your products carry?",
-    a: "Warranty varies by product: Teak Wood Doors carry a 10-year warranty, Veneer and Frame products carry 7 years, Laminate Doors carry 5 years, and WPC Doors carry a 10-year warranty. All warranties cover manufacturing defects.",
+    a: "Warranty varies by product: Teak Wood Doors, Pooja Doors, and WPC Doors carry a 10-year warranty; Veneer Doors and Wooden Frames carry 7 years; Laminate Doors and Architectural Hardware carry 5 years. All warranties cover manufacturing defects.",
   },
   {
-    q: "Do you supply to builders and interior designers?",
-    a: "Yes. We work closely with architects, interior designers, builders and contractors. We offer bulk pricing, project-specific customisation, and dedicated account support for trade clients.",
+    q: "Which door should I choose for main entrances vs. bedrooms vs. bathrooms?",
+    a: "For main entrances and Pooja rooms, we recommend Solid A-Grade Teak Wood Doors (35mm–45mm). For bedrooms and interior rooms, Veneer Doors, Laminate Doors, Micro Coated Doors, or Memran Doors offer great aesthetics and value. For bathrooms, utility rooms, and balconies, WPC Doors & Frames provide 100% waterproof longevity.",
   },
   {
-    q: "Where is JK Group located?",
-    a: "Our manufacturing facility and showroom are located in Bengaluru, Karnataka. We supply across Bengaluru and to clients throughout South India.",
+    q: "Can you supply doors pre-mortised for locks and hinges?",
+    a: "Yes. Upon receiving your door swing direction (left/right) and lock specifications, we can pre-drill and mortise doors and wooden frames for hinges, mortise locks, and tower bolts—reducing site carpentry time and ensuring a clean fit.",
   },
   {
-    q: "How can I get a quote?",
-    a: "You can request a quote by visiting our Contact page, calling us directly, or reaching out via WhatsApp. Our team will respond within one business day with a detailed quotation.",
+    q: "What is the typical production and delivery timeline?",
+    a: "Standard laminate, primer, and WPC orders typically ship within 7–14 working days depending on quantity. Custom solid teak, carved Pooja doors, and bespoke PU-polished veneer orders usually take 2–4 weeks for seasoning, carving, pressing, and multi-coat curing.",
+  },
+  {
+    q: "Do you supply to builders, architects, and interior designers?",
+    a: "Yes. We partner closely with architects, interior designers, builders, and contractors. We provide sample boards, catalogue PDFs, floor-wise batch scheduling, bulk project pricing, and dedicated account coordination.",
+  },
+  {
+    q: "Where is JK Group's showroom and manufacturing facility located?",
+    a: "Our manufacturing facility and showroom are located at Sy #63/3, Near Paramount Sanskruti Public School, Aduru Village, Bidarahalli, Bengaluru - 560049. We deliver across Bengaluru and to project sites throughout South India.",
+  },
+  {
+    q: "How can I get a quotation or visit your showroom?",
+    a: "You can request a quote via our Contact page, call us at 89717 94949, or message us directly on WhatsApp. You can also visit our Aduru, Bidarahalli showroom Monday through Saturday (9:30 AM – 7:00 PM) or follow us on Instagram (@jkdoor.in).",
   },
 ];
 
@@ -232,6 +248,31 @@ const FAQs = () => (
         {faqs.map((faq, i) => (
           <FAQItem key={i} faq={faq} index={i} />
         ))}
+
+        {/* Quick Support CTA */}
+        <div style={{
+          marginTop: "3.5rem",
+          padding: "2rem",
+          background: "#fff",
+          border: "1px solid #e2e8f0",
+          borderRadius: "12px",
+          textAlign: "center",
+        }}>
+          <h3 style={{ fontFamily: "'Playfair Display', serif", color: "var(--primary-blue)", fontSize: "1.35rem", marginBottom: "0.5rem" }}>
+            Still Have Questions About Your Project?
+          </h3>
+          <p style={{ color: "var(--text-light)", fontSize: "0.92rem", lineHeight: 1.7, maxWidth: "520px", margin: "0 auto 1.5rem" }}>
+            Speak directly with our Bengaluru manufacturing team for sizing guidance, timber samples, and instant WhatsApp quotations.
+          </p>
+          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
+            <a href="/contact" className="btn btn-orange" style={{ textDecoration: "none" }}>
+              Request a Quote →
+            </a>
+            <a href="https://wa.me/918971794949" target="_blank" rel="noreferrer" className="btn btn-outline" style={{ textDecoration: "none" }}>
+              WhatsApp: 89717 94949
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </AnimatedPage>

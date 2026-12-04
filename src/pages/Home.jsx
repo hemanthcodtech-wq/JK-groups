@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { motion, useAnimation, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import AnimatedPage from '../components/AnimatedPage';
 import Typewriter from '../components/Typewriter';
+import QuickStats from '../components/QuickStats';
 import bannerImg from '../assets/banner.png';
 
 // ─── real gallery images for home preview ───
@@ -418,6 +419,9 @@ const Home = () => {
       {/* Cinematic Hero */}
       <CinematicHero />
 
+      {/* Quick Stats Bar */}
+      <QuickStats />
+
       {/* Categories Section */}
       <section className="categories">
         <motion.div
@@ -467,15 +471,18 @@ const Home = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="section-title" style={{ color: '#ffffff' }}>Why Choose JK Group?</h2>
-            <p className="section-subtitle" style={{ maxWidth: '600px', margin: '0 auto 3rem auto', color: 'rgba(255,255,255,0.7)' }}>
-              With over 15 years of excellence, we bring uncompromised quality and elegance to your spaces.
+            <p className="section-subtitle" style={{ maxWidth: '640px', margin: '0 auto 3rem auto', color: 'rgba(255,255,255,0.75)' }}>
+              Since 2006, JK Group has delivered uncompromised craftsmanship, precision engineering, and lasting elegance to homes and commercial spaces across Bengaluru and South India.
             </p>
           </motion.div>
           <div className="why-grid">
             {[
-              { title: 'Unmatched Quality', desc: 'We source only the finest timber and materials to ensure durability and a flawless finish for every product.' },
-              { title: 'Custom Solutions', desc: 'Every space is unique. Our team works closely with you to deliver tailored designs that match your vision perfectly.' },
-              { title: 'Timely Delivery', desc: 'We value your time. Our streamlined manufacturing process guarantees on-time delivery without cutting corners.' }
+              { title: 'Unmatched Raw Materials', desc: 'We source A-grade seasoned Burma & plantation teak, natural book-matched veneers, IS-certified plywood, and virgin-polymer WPC for lasting structural integrity.' },
+              { title: 'Custom Manufacturing', desc: 'Non-standard opening sizes, custom frame wall sections, CNC-routed grooves, Vastu Pooja doors, and tailored polish shades built strictly to your site schedule.' },
+              { title: 'In-House Bengaluru Factory', desc: 'Manufactured at our Aduru, Bidarahalli facility with hydraulic hot presses, CNC routers, and dedicated polishing bays—giving you factory-direct quality control.' },
+              { title: 'Kiln-Seasoned & Treated', desc: 'Every timber batch is scientifically kiln-seasoned to optimal moisture levels and treated against termites, borers, and seasonal warping.' },
+              { title: 'On-Time Project Delivery', desc: 'Streamlined batch production and safe site logistics ensure villas, apartments, and interior fit-outs stay right on schedule.' },
+              { title: 'Up to 10-Year Warranty', desc: 'Backed by transparent manufacturing warranties—10 years on Teak & WPC doors, 7 years on Veneer & Frames, and 5 years on Laminate doors.' }
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -483,14 +490,74 @@ const Home = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: i * 0.12 }}
+                transition={{ duration: 0.7, delay: i * 0.08 }}
                 style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}
               >
                 <h3 style={{ color: 'var(--primary-orange)' }}>{item.title}</h3>
-                <p style={{ color: 'rgba(255,255,255,0.7)' }}>{item.desc}</p>
+                <p style={{ color: 'rgba(255,255,255,0.75)' }}>{item.desc}</p>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ─── DOORS FOR EVERY SPACE ─── */}
+      <section style={{ padding: 'var(--py-section) var(--px-main)', background: '#fff' }}>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          style={{ textAlign: 'center', marginBottom: '3.5rem' }}
+        >
+          <p style={{ fontSize: '0.72rem', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--primary-orange)', fontWeight: 700, marginBottom: '0.6rem', fontFamily: "'Montserrat', sans-serif" }}>
+            Tailored Applications
+          </p>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', color: 'var(--primary-blue)', margin: '0 0 0.75rem' }}>
+            Engineered for Every Space
+          </h2>
+          <p style={{ color: 'var(--text-light)', maxWidth: '580px', margin: '0 auto', fontSize: '0.95rem', lineHeight: 1.7 }}>
+            Select the ideal door construction and finish for every room—balancing aesthetics, moisture exposure, acoustics, and budget.
+          </p>
+        </motion.div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.5rem', maxWidth: '1200px', margin: '0 auto' }}>
+          {[
+            { tag: 'Main Entrances & Villas', title: 'Solid Teak Wood Doors', desc: 'Statement entryways crafted from A-grade seasoned teak with raised panels, carvings, and natural oil or PU finishes.', to: '/products/2' },
+            { tag: 'Sacred Mandirs', title: 'Carved Pooja Doors', desc: 'Vastu-aligned teak mandir doors with Om & Lotus motifs, acoustic brass bells, and warm backlit glow slits.', to: '/products/13' },
+            { tag: 'Bedrooms & Living', title: 'Veneer, Laminate & Micro-Coated', desc: 'Book-matched natural veneers, scratch-resistant HPL laminates, and sleek micro-coated doors for modern interiors.', to: '/products/3' },
+            { tag: 'Bathrooms & Balconies', title: '100% Waterproof WPC Doors', desc: 'Virgin-polymer WPC doors and matching frames that never swell, rot, or suffer termite damage in wet areas.', to: '/products/8' },
+          ].map((space, idx) => (
+            <motion.div
+              key={space.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, delay: idx * 0.1 }}
+              whileHover={{ y: -5, boxShadow: '0 16px 34px rgba(0,0,0,0.08)' }}
+              style={{
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
+                padding: '2rem',
+                display: 'flex',
+                flexDirection: 'column',
+              }}
+            >
+              <span style={{ fontSize: '0.68rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--primary-orange)', fontWeight: 700, marginBottom: '0.5rem', fontFamily: "'Montserrat', sans-serif" }}>
+                {space.tag}
+              </span>
+              <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.25rem', color: 'var(--primary-blue)', marginBottom: '0.75rem' }}>
+                {space.title}
+              </h3>
+              <p style={{ color: 'var(--text-light)', fontSize: '0.9rem', lineHeight: 1.7, flexGrow: 1, marginBottom: '1.25rem' }}>
+                {space.desc}
+              </p>
+              <Link to={space.to} style={{ color: 'var(--primary-blue)', fontWeight: 700, fontSize: '0.84rem', textDecoration: 'none', fontFamily: "'Montserrat', sans-serif" }}>
+                Explore Range →
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </section>
 

@@ -1,6 +1,8 @@
 import AnimatedPage from "../components/AnimatedPage";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import Typewriter from "../components/Typewriter";
+import StatsSection from "../components/StatsSection";
 
 // ─── SVG Icons ───
 const IconTrophy = () => (
@@ -270,8 +272,18 @@ const About = () => {
             >
               JK Group began its journey in{" "}
               <strong style={{ color: "var(--primary-blue)" }}>2006</strong>{" "}
-              with a singular focus on quality craftsmanship and premium wooden
-              products.
+              in Bengaluru with a singular focus on quality craftsmanship and premium wooden
+              doors. Over the past 18+ years, we have grown from a specialized timber workshop into one of South India's trusted door and interior manufacturing houses.
+            </p>
+            <p
+              style={{
+                color: "var(--text-light)",
+                lineHeight: "1.9",
+                fontSize: "1.05rem",
+                marginBottom: "1.5rem",
+              }}
+            >
+              From our manufacturing facility and showroom at Aduru Village, Bidarahalli, Bengaluru, we bring together kiln-seasoned A-grade teak, book-matched veneers, high-pressure laminates, virgin-polymer WPC, and modern CNC manufacturing to serve over 5,000 homeowners, architects, interior designers, and builders.
             </p>
             <p
               style={{
@@ -281,23 +293,20 @@ const About = () => {
                 marginBottom: "2rem",
               }}
             >
-              Today, we bring together premium materials, modern manufacturing
-              and architectural design to create doors, frames and interior
-              solutions for residential and commercial spaces across Bengaluru
-              and beyond.
+              Under our three signature brands — <strong>JK Doors</strong>, <strong>Rudra Doors</strong>, and <strong>Isha Doors</strong> — we deliver tailored doorway, frame, plywood, and architectural hardware solutions for every aesthetic and budget.
             </p>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <Link
+              to="/why-jk-group"
               className="btn btn-orange"
               style={{
                 padding: "0.9rem 2.2rem",
                 fontSize: "1rem",
                 alignSelf: "flex-start",
+                textDecoration: "none",
               }}
             >
-              Know More &rarr;
-            </motion.button>
+              Why Choose JK Group &rarr;
+            </Link>
           </motion.div>
 
           {/* Timeline */}
@@ -705,14 +714,13 @@ const About = () => {
               equipped with the latest techniques while preserving the timeless
               traditions that make our work truly exceptional.
             </p>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <Link
+              to="/contact"
               className="btn btn-outline"
-              style={{ padding: "0.9rem 2.2rem", fontSize: "1rem" }}
+              style={{ padding: "0.9rem 2.2rem", fontSize: "1rem", textDecoration: "none", display: "inline-block" }}
             >
-              Meet Our Team
-            </motion.button>
+              Visit Our Bengaluru Showroom
+            </Link>
           </motion.div>
 
           <motion.div
@@ -737,6 +745,84 @@ const About = () => {
               }}
             />
           </motion.div>
+        </div>
+      </div>
+
+      {/* ─── Stats Strip ─── */}
+      <StatsSection />
+
+      {/* ─── Bengaluru Manufacturing & Quality Standards ─── */}
+      <div style={{ padding: "var(--py-section) var(--px-main)", backgroundColor: "#fff" }}>
+        <div style={{ maxWidth: "1150px", margin: "0 auto" }}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            style={{ textAlign: "center", marginBottom: "3.5rem" }}
+          >
+            <p style={{ fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "3px", color: "var(--primary-orange)", marginBottom: "0.5rem", fontWeight: 600 }}>
+              Inside Our Factory
+            </p>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 4vw, 2.5rem)", color: "var(--primary-blue)", marginBottom: "0.75rem" }}>
+              Precision Manufacturing &amp; Quality Control
+            </h2>
+            <p style={{ color: "var(--text-light)", maxWidth: "640px", margin: "0 auto", fontSize: "0.96rem", lineHeight: 1.75 }}>
+              Located at Aduru Village, Bidarahalli, Bengaluru, our in-house manufacturing hub combines traditional joinery mastery with industrial machinery.
+            </p>
+          </motion.div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: "1.5rem" }}>
+            {[
+              { step: "01", title: "Timber Selection & Seasoning", desc: "Raw teak and hardwood logs are graded for grain density and kiln-seasoned to optimal moisture levels to eliminate warping." },
+              { step: "02", title: "Hydraulic Hot Pressing", desc: "Veneers, HPL laminates, and core layers are bonded under uniform hydraulic heat and pressure using waterproof phenolic resins." },
+              { step: "03", title: "CNC Precision & Carving", desc: "Computer-guided routing delivers exact grooves, lock mortises, and rebate tolerances, paired with hand-carving on signature teak & Pooja doors." },
+              { step: "04", title: "Multi-Point Inspection", desc: "Every finished shutter and frame passes dimensional, flatness, surface-finish, and hardware-fitment checks before protective dispatch." },
+            ].map((item, idx) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "2rem" }}
+              >
+                <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.8rem", fontWeight: 700, color: "var(--primary-orange)", margin: "0 0 0.75rem", lineHeight: 1 }}>{item.step}</p>
+                <h3 style={{ color: "var(--primary-blue)", fontSize: "1.1rem", marginBottom: "0.6rem" }}>{item.title}</h3>
+                <p style={{ color: "var(--text-light)", fontSize: "0.9rem", lineHeight: 1.7, margin: 0 }}>{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ─── Who We Partner With ─── */}
+      <div style={{ padding: "var(--py-section) var(--px-main)", backgroundColor: "#f7f9fc", borderTop: "1px solid #e2e8f0" }}>
+        <div style={{ maxWidth: "1150px", margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+            <p style={{ fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "3px", color: "var(--primary-orange)", marginBottom: "0.5rem", fontWeight: 600 }}>
+              Serving Bengaluru &amp; South India
+            </p>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 4vw, 2.4rem)", color: "var(--primary-blue)", margin: 0 }}>
+              Built for Every Project Scale
+            </h2>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "1.75rem" }}>
+            {[
+              { title: "Homeowners & Luxury Villas", desc: "End-to-end consultation from wood selection and Vastu Pooja door design to custom polishing and site installation.", cta: "Explore Doors", to: "/products" },
+              { title: "Architects & Interior Designers", desc: "Custom CNC patterns, book-matched veneers, curated laminate swatches, and sample support tailored to your design boards.", cta: "View Catalogues", to: "/catalogue" },
+              { title: "Builders & Developers", desc: "Consistent batch quality, scheduled floor-wise dispatches, competitive trade pricing, and dedicated project coordination.", cta: "Request Trade Quote", to: "/contact" },
+            ].map((p) => (
+              <div key={p.title} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "2rem", display: "flex", flexDirection: "column" }}>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", color: "var(--primary-blue)", fontSize: "1.2rem", marginBottom: "0.75rem" }}>{p.title}</h3>
+                <p style={{ color: "var(--text-light)", fontSize: "0.92rem", lineHeight: 1.7, flexGrow: 1, marginBottom: "1.25rem" }}>{p.desc}</p>
+                <Link to={p.to} style={{ color: "var(--primary-orange)", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none", fontFamily: "'Montserrat', sans-serif" }}>
+                  {p.cta} →
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </AnimatedPage>

@@ -47,6 +47,22 @@ const Products = () => {
           color: "white",
         }}
       >
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          style={{
+            fontSize: "0.72rem",
+            letterSpacing: "4px",
+            textTransform: "uppercase",
+            color: "#c8a96e",
+            marginBottom: "0.75rem",
+            fontWeight: 700,
+            fontFamily: "'Montserrat', sans-serif",
+          }}
+        >
+          JK Group · Since 2006
+        </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -55,7 +71,7 @@ const Products = () => {
             color: "#ffffff",
             fontFamily: "'Playfair Display', serif",
             fontSize: "clamp(2rem, 5vw, 3rem)",
-            marginBottom: "0.5rem",
+            marginBottom: "0.6rem",
             fontWeight: 600,
           }}
         >
@@ -73,10 +89,47 @@ const Products = () => {
             fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
             color: "#cbd5e1",
             letterSpacing: "0.3px",
+            maxWidth: "660px",
+            lineHeight: 1.7,
           }}
         >
-          Premium doors, frames and interior solutions.
+          From hand-carved A-grade Teak &amp; Pooja doors to 100% waterproof WPC doors, precision frames, plywood, laminates, and architectural hardware — manufactured at our Bengaluru facility.
         </motion.p>
+      </div>
+
+      {/* Manufacturing Highlights Strip */}
+      <div
+        style={{
+          background: "#0d0a07",
+          color: "white",
+          padding: "1.4rem var(--px-main)",
+          borderBottom: "1px solid rgba(200,169,110,0.2)",
+        }}
+      >
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: "1rem",
+            maxWidth: "1280px",
+            margin: "0 auto",
+          }}
+        >
+          {[
+            { label: "Custom Sizing", sub: "Made to exact site dimensions" },
+            { label: "Kiln-Seasoned Cores", sub: "Zero warping & termite treated" },
+            { label: "Factory Direct", sub: "Aduru, Bengaluru manufacturing" },
+            { label: "Up to 10-Yr Warranty", sub: "Coverage on doors & frames" },
+          ].map((item) => (
+            <div key={item.label} style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <span style={{ color: "#c8a96e", fontSize: "1rem" }}>✦</span>
+              <div>
+                <p style={{ margin: 0, fontSize: "0.82rem", fontWeight: 700, fontFamily: "'Montserrat', sans-serif", color: "#fff" }}>{item.label}</p>
+                <p style={{ margin: 0, fontSize: "0.75rem", color: "rgba(255,255,255,0.55)" }}>{item.sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div
@@ -151,6 +204,8 @@ const Products = () => {
                   border: "1px solid #e2e8f0",
                   overflow: "hidden",
                   cursor: "pointer",
+                  display: "flex",
+                  flexDirection: "column",
                 }}
               >
                 <Link
@@ -184,7 +239,10 @@ const Products = () => {
                     }}
                   />
                 </Link>
-                <div style={{ padding: "1.5rem" }}>
+                <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column", flexGrow: 1 }}>
+                  <p style={{ fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "2px", color: "var(--primary-orange)", fontWeight: 700, marginBottom: "0.35rem", fontFamily: "'Montserrat', sans-serif" }}>
+                    {product.category}
+                  </p>
                   <h3
                     style={{
                       fontFamily: "'Playfair Display', serif",
@@ -202,6 +260,7 @@ const Products = () => {
                       marginBottom: "1.5rem",
                       fontSize: "0.92rem",
                       lineHeight: "1.6",
+                      flexGrow: 1,
                     }}
                   >
                     {product.description}
@@ -239,6 +298,46 @@ const Products = () => {
             ))}
           </AnimatePresence>
         </div>
+
+        {/* Custom Orders & Trade CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          style={{
+            marginTop: "4.5rem",
+            padding: "2.5rem",
+            borderRadius: "14px",
+            background: "linear-gradient(135deg, #001f3f 0%, #003366 100%)",
+            color: "white",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "1.5rem",
+          }}
+        >
+          <div style={{ maxWidth: "620px" }}>
+            <p style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#c8a96e", fontWeight: 700, marginBottom: "0.5rem", fontFamily: "'Montserrat', sans-serif" }}>
+              Bespoke &amp; Bulk Manufacturing
+            </p>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 3vw, 2rem)", color: "#fff", marginBottom: "0.6rem" }}>
+              Need Custom Sizes, Carvings, or Builder Project Pricing?
+            </h2>
+            <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.93rem", lineHeight: 1.7, margin: 0 }}>
+              Share your architectural door schedule or site measurements with our Bengaluru team for custom thicknesses, CNC grooves, Vastu pooja proportions, and trade quotes.
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <Link to="/contact" className="btn btn-orange">
+              Request a Custom Quote →
+            </Link>
+            <Link to="/catalogue" className="btn" style={{ background: "rgba(255,255,255,0.1)", color: "#fff", border: "1px solid rgba(255,255,255,0.3)" }}>
+              Browse Catalogues
+            </Link>
+          </div>
+        </motion.div>
       </div>
     </AnimatedPage>
   );

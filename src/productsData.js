@@ -31,6 +31,38 @@ import g10 from './gallery/WhatsApp Image 2026-10-08 at 10.04.16 AM.jpeg';
 import g11 from './gallery/WhatsApp Image 2026-10-08 at 10.04.17 AM.jpeg';
 import g12 from './gallery/WhatsApp Image 2026-10-08 at 10.04.17 AM (1).jpeg';
 
+// Collect product images from src/assets/Products
+import t1 from './assets/Products/t1.png';
+import t2 from './assets/Products/t2.png';
+import t3 from './assets/Products/t3.png';
+import t4 from './assets/Products/t4.png';
+
+import m1 from './assets/Products/m1.png';
+import m2 from './assets/Products/m2.png';
+import m3 from './assets/Products/m3.png';
+import m4 from './assets/Products/m4.png';
+import m5 from './assets/Products/m5.png';
+import m6 from './assets/Products/m6.png';
+import m7 from './assets/Products/m7.png';
+import m8 from './assets/Products/m8.png';
+import m9 from './assets/Products/m9.png';
+import m10 from './assets/Products/m10.png';
+import m11 from './assets/Products/m11.png';
+import m12 from './assets/Products/m12.png';
+import m13 from './assets/Products/m13.png';
+
+const sortGlobImages = (modules) =>
+  Object.entries(modules)
+    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(([, mod]) => mod);
+
+const laminateDoorImages = sortGlobImages(
+  import.meta.glob('./assets/Products/lamina/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' })
+);
+const laminateSheetImages = sortGlobImages(
+  import.meta.glob('./assets/Products/lamin/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' })
+);
+
 const commonGallery = [g1, g2, g3];
 const alternativeGallery = [g4, g5, g6];
 
@@ -38,21 +70,35 @@ export const products = [
   {
     id: 1,
     title: "Wooden Frames",
-    description: "Premium wooden door frames.",
+    description: "Precision-milled seasoned teak & hardwood door frames engineered for structural stability and exact shutter fit.",
     category: "Frames",
     image: imgWoodenFrames,
     tagline: "The Foundation of Every Great Door.",
-    fullDescription: "A great door deserves an equally great frame. Our wooden frames are engineered for structural integrity and a perfect fit.",
-    features: ["Precision Milled Profiles", "Available in Teak / Hardwood", "Pre-Drilled for Hardware"],
-    specs: { material: "Hardwood/Teak", thickness: "Standard", sizes: "Custom" },
+    fullDescription: "A great door deserves an equally great frame. JK Group's Wooden Frames (Chowkhats) are precision-milled from kiln-seasoned A-grade teak and select structural hardwoods to deliver long-term load-bearing strength, crisp rabbet edges, and an exact, rattle-free shutter fit.\n\nEach frame is treated against borers and termites, smoothly planed on CNC moulders, and available in single-rebate, double-rebate, and decorative architrave profiles. Pre-mortised hardware recesses and custom wall-thickness sections ensure fast, accurate site installation across residential villas, apartments, and commercial interiors—backed by a 7-year warranty.",
+    features: [
+      "Precision CNC-Milled Rebate Profiles",
+      "Kiln-Seasoned Teak & Hardwood Options",
+      "Anti-Termite & Borer Treated Timber",
+      "Custom Wall Thickness & Architraves",
+      "Pre-Drilled & Mortised Hardware Ready",
+      "7-Year Manufacturing Warranty"
+    ],
+    specs: {
+      material: "Seasoned Teak / Select Hardwood",
+      profile: "Single / Double Rebate & Architrave",
+      thickness: "Custom Wall Section (75mm–150mm+)",
+      finish: "Planed Smooth / Ready-to-Polish",
+      sizes: "Custom to Door & Masonry Opening",
+      warranty: "7 Years"
+    },
     gallery: [imgWoodenFrames, imgWpcFrames, ...commonGallery]
   },
   {
     id: 2,
     title: "Teak Wood Doors",
-    description: "Premium teakwood for luxury & durability.",
+    description: "Sustainably sourced A-grade seasoned teak doors with natural termite resistance & 10-year warranty.",
     category: "Doors",
-    image: imgTeak,
+    image: t2,
     tagline: "Timeless Teak. Lasting Luxury.",
     fullDescription: "Crafted from sustainably sourced, A-grade seasoned teak wood, our Teak Wood Doors bring unmistakable richness, structural strength, and timeless architectural presence to main entrances and signature rooms. Each timber log is carefully kiln-seasoned to optimal moisture levels to prevent warping, shrinking, or cracking across changing Indian climates.\n\nRich in natural oleoresins, genuine teak inherently resists termites, borers, moisture, and fungal decay without heavy chemical treatment. Available in classic raised-panel, contemporary fluted, and bespoke CNC or hand-carved designs, every door is precision-sanded and finished to highlight the warm golden-brown grain—backed by JK Group's 10-year manufacturing warranty.",
     features: [
@@ -71,7 +117,7 @@ export const products = [
       application: "Main Entrances, Villas & Master Suites",
       warranty: "10 Years"
     },
-    gallery: [imgTeak, imgTeakOld, ...alternativeGallery]
+    gallery: [t2, t3, t4, t1, imgTeak, imgTeakOld, ...alternativeGallery]
   },
   {
     id: 13,
@@ -103,7 +149,7 @@ export const products = [
   {
     id: 3,
     title: "Veneer Doors",
-    description: "Natural wood veneer with modern design.",
+    description: "Book-matched natural wood veneers over a kiln-dried engineered core with 7-year warranty.",
     category: "Doors",
     image: imgVeneer,
     tagline: "The Elegance of Natural Wood.",
@@ -130,9 +176,9 @@ export const products = [
   {
     id: 4,
     title: "Laminate Doors",
-    description: "Stylish, durable and low maintenance.",
+    description: "Scratch, stain & impact-resistant HPL laminate doors on seasoned flush cores.",
     category: "Doors",
-    image: imgLaminate,
+    image: laminateDoorImages[0] || imgLaminate,
     tagline: "Bold Designs. Zero Compromise.",
     fullDescription: "Engineered for everyday durability and contemporary appeal, JK Group's Laminate Doors feature premium high-pressure decorative laminates (HPL) bonded seamlessly to a robust, seasoned flush plywood core. The dense outer skin resists scratches, stains, impacts, and daily wear, making them effortless to clean without any periodic polishing.\n\nAvailable in an extensive curated palette of realistic wood grains, tactile stone textures, matte solids, and designer metallic-line patterns, our Laminate Doors provide reliable performance across apartments, villas, offices, and hospitality projects—backed by a 5-year warranty.",
     features: [
@@ -152,14 +198,14 @@ export const products = [
       application: "Residential Bedrooms, Apartments & Offices",
       warranty: "5 Years"
     },
-    gallery: [imgLaminate, imgLaminateOld, ...alternativeGallery]
+    gallery: [...laminateDoorImages, imgLaminate, imgLaminateOld, ...alternativeGallery]
   },
   {
     id: 5,
     title: "Micro Coated Doors",
-    description: "Premium micro coated finish.",
+    description: "Multi-layer factory micro-coated doors with silky smooth, humidity-resistant finish.",
     category: "Doors",
-    image: imgMicroCoated,
+    image: m3,
     tagline: "Modern Precision Coating.",
     fullDescription: "JK Group's Micro Coated Doors are factory-finished using multi-layer precision micro-coating technology to create an ultra-smooth, uniform, and refined surface. Applied over a calibrated, high-density engineered wood core, the cured micro-coat seals the door face against ambient humidity, minor surface scuffs, and UV fading.\n\nDesigned for projects seeking a sleek, ready-to-install architectural look without on-site painting delays, these doors deliver consistent colour depth and crisp edge detailing across single residences and large multi-unit developments alike.",
     features: [
@@ -178,12 +224,12 @@ export const products = [
       sizes: "Custom",
       application: "Modern Apartments, Bedrooms & Commercial Suites"
     },
-    gallery: [imgMicroCoated, ...commonGallery]
+    gallery: [m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, imgMicroCoated, ...commonGallery]
   },
   {
     id: 6,
     title: "Primer Doors",
-    description: "Ready-to-paint primer doors.",
+    description: "Machine-sanded, high-build factory-primed doors ready for PU, duco, or enamel paint.",
     category: "Doors",
     image: g8,
     tagline: "A Blank Canvas.",
@@ -209,7 +255,7 @@ export const products = [
   {
     id: 7,
     title: "Memran Doors",
-    description: "Membrane pressed doors with stunning profiles.",
+    description: "Seamless vacuum-pressed PVC membrane doors with CNC-routed 3D embossed profiles.",
     category: "Doors",
     image: imgMemran,
     tagline: "Seamless Membrane Finish.",
@@ -235,7 +281,7 @@ export const products = [
   {
     id: 8,
     title: "WPC Door and Frames",
-    description: "100% Waterproof and termite resistant.",
+    description: "100% waterproof, termite-proof virgin-polymer WPC doors and matching frames.",
     category: "WPC",
     image: imgWpc,
     tagline: "Built to Withstand.",
@@ -261,49 +307,103 @@ export const products = [
   {
     id: 9,
     title: "Ply Wood",
-    description: "High quality marine grade plywood.",
+    description: "IS-certified BWP & MR neem-wood and hardwood plywood with 100% full-core density and termite protection.",
     category: "Materials",
-    image: imgPlywood,
+    image: m2,
     tagline: "Strength in Layers.",
-    fullDescription: "Premium grade plywood available in various thicknesses for all woodworking needs.",
-    features: ["Borer & Termite Proof", "High Core Density", "ISI Certified"],
-    specs: { material: "Hardwood Layers", thickness: "18mm / 19mm", sizes: "8x4 ft" },
-    gallery: [imgPlywood, ...commonGallery]
+    fullDescription: "JK Group supplies high-density, 100% full-core, full-panel plywood engineered for modular kitchens, wardrobes, door cores, and heavy-duty interior joinery. Manufactured from select seasoned neem wood and tropical hardwood veneers bonded with high-grade MR and BWP phenolic resins, our sheets meet IS 303 and marine-grade performance benchmarks.\n\nEvery sheet undergoes Vacuum Pressure Treatment (VPT) for lasting protection against borers, termites, and fungal decay while maintaining low moisture content (≤ 8%) and exceptional screw-holding strength.",
+    features: [
+      "100% Full-Core, Full-Panel Construction",
+      "Neem Wood & Select Hardwood Layers",
+      "BWP Marine & IS 303 Commercial Grades",
+      "VPT Borer, Termite & Moisture Protection",
+      "Low Moisture Content (≤ 8%) Stability",
+      "Superior Screw-Holding & Calibration"
+    ],
+    specs: {
+      material: "Neem Wood & Hardwood Veneer Core",
+      grade: "BWP / Commercial (IS 303 Certified)",
+      thickness: "6mm / 9mm / 12mm / 16mm / 18mm / 19mm",
+      sizes: "8x4 ft (Standard & Custom Cut)",
+      density: "720 kg/m³ High-Density Core",
+      application: "Kitchens, Wardrobes, Partitioning & Doors"
+    },
+    gallery: [m2, m1, imgPlywood, ...commonGallery]
   },
   {
     id: 10,
     title: "Block Board",
-    description: "Sturdy block boards for heavy furniture.",
+    description: "Kiln-seasoned pine and hardwood core block boards built for warp-free wardrobes, tables & long panels.",
     category: "Materials",
     image: imgBlockBoard,
     tagline: "Solid Foundation.",
-    fullDescription: "Premium block boards designed for extreme load bearing applications.",
-    features: ["Solid Pine Wood Core", "Warp Resistant", "Excellent Screw Holding"],
-    specs: { material: "Pine/Hardwood", thickness: "19mm / 25mm", sizes: "8x4 ft" },
+    fullDescription: "Engineered for long-span furniture and heavy load-bearing applications, JK Group's Block Boards feature tightly packed, kiln-seasoned pine wood and hardwood battens sandwiched between cross-banded face veneers and bonded with high-strength synthetic resin.\n\nUnlike ordinary boards that sag over long spans, our block boards maintain exceptional flatness, dimensional stability, and edge screw-holding capacity—making them the preferred choice for full-height wardrobe shutters, conference tables, bookshelves, and architectural partitions.",
+    features: [
+      "Seasoned Pine & Hardwood Batten Core",
+      "Gap-Free Zero-Core-Void Pressing",
+      "High Bending & Load-Bearing Strength",
+      "Warp, Twist & Sag Resistant",
+      "Borer & Termite Treated Timber",
+      "Clean Edge & Face Screw Holding"
+    ],
+    specs: {
+      material: "Kiln-Seasoned Pine / Hardwood Core",
+      grade: "MR & BWR Grades",
+      thickness: "19mm / 25mm",
+      sizes: "8x4 ft (7x4 ft & Custom Available)",
+      moisture: "≤ 10% Kiln-Dried",
+      application: "Wardrobe Shutters, Tables, Shelves & Partitions"
+    },
     gallery: [imgBlockBoard, ...alternativeGallery]
   },
   {
     id: 11,
     title: "Laminates",
-    description: "Decorative laminate sheets.",
+    description: "Curated decorative HPL laminate sheets in suede, matte, solid & wood-grain textures for doors and interiors.",
     category: "Materials",
-    image: imgLaminates,
+    image: laminateSheetImages[0] || imgLaminates,
     tagline: "Endless Design Possibilities.",
-    fullDescription: "A wide variety of decorative laminates in wood grains, solid colors, and textures.",
-    features: ["High Pressure", "Scratch Resistant", "Vibrant Designs"],
-    specs: { material: "Paper & Resin", thickness: "1mm", sizes: "8x4 ft" },
-    gallery: [imgLaminates, ...commonGallery]
+    fullDescription: "Explore JK Group's curated collection of decorative High-Pressure Laminate (HPL) sheets crafted from resin-impregnated kraft and décor papers cured under intense heat and pressure. Engineered for both door surfacing and bespoke interior cabinetry, our laminates deliver vibrant colour depth, realistic tactile grains, and lasting surface resilience.\n\nResistant to scratches, household stains, heat, and daily abrasion, our 1mm decorative sheets and liner laminates are available across suede finishes (5101-SF, 5108-SF, 5223-SF), rich wood grains, linen weaves, and contemporary solids.",
+    features: [
+      "1mm High-Pressure Decorative Sheets",
+      "Suede, Matte, Gloss & Linen Textures",
+      "Scratch, Stain & Abrasion Resistant",
+      "Heat & Everyday Moisture Resistant",
+      "Color-Fast UV-Stable Décor Layer",
+      "Ideal for Doors, Kitchens & Cabinetry"
+    ],
+    specs: {
+      material: "Melamine & Phenolic Resin Kraft Paper",
+      thickness: "1.0mm (0.8mm Liner Options)",
+      finish: "Suede (SF), Matte, Gloss & Textured",
+      sizes: "8x4 ft Standard Sheet",
+      application: "Door Pressing, Wardrobes, Desks & Wall Panels"
+    },
+    gallery: [...laminateSheetImages, imgLaminates, ...commonGallery]
   },
   {
     id: 12,
     title: "Locks and Handles",
-    description: "Premium architectural hardware.",
+    description: "Architectural mortise locks, brass & SS handles, tower bolts & heavy-duty hinges built for lasting security.",
     category: "Hardware",
     image: imgLocks,
     tagline: "The Perfect Finishing Touch.",
-    fullDescription: "High-security locks, mortise handles, hinges, and accessories.",
-    features: ["Premium Finishes", "High Security", "Durable Mechanisms"],
-    specs: { material: "Brass / SS / Zinc", finish: "Multiple", warranty: "5 Years" },
+    fullDescription: "Complete every JK Group door with architectural hardware engineered for smooth operation, refined aesthetics, and dependable security. Our curated hardware range includes heavy-duty mortise lock sets, solid brass and stainless-steel lever handles, antique main-door pull handles, concealed hinges, magnetic door stoppers, and precision tower bolts.\n\nCrafted from forged brass, SS-304 stainless steel, and high-grade zinc alloys with multi-layer PVD and electroplated finishes, every piece is tested for smooth latch action, corrosion resistance, and long-term durability—backed by up to a 5-year warranty.",
+    features: [
+      "Mortise Locks & Multi-Point Cylinders",
+      "Solid Brass, SS-304 & Zinc Alloy Builds",
+      "PVD Gold, Matte Black, Satin & Antique Finishes",
+      "Heavy-Duty Ball-Bearing Door Hinges",
+      "Main Door Pull Handles & Pooja Bells",
+      "Up to 5-Year Mechanism Warranty"
+    ],
+    specs: {
+      material: "Forged Brass / SS-304 / Zinc Alloy",
+      finish: "Antique Brass, Matte Black, Satin Nickel & PVD",
+      compatibility: "30mm to 45mm+ Wooden & WPC Doors",
+      security: "Dimple Key & Pin-Cylinder Systems",
+      warranty: "5 Years"
+    },
     gallery: [imgLocks, imgLocksOld, ...alternativeGallery]
   }
 ];

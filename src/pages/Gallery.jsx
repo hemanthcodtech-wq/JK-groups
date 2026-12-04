@@ -2,6 +2,7 @@ import AnimatedPage from '../components/AnimatedPage';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import Typewriter from '../components/Typewriter';
 
 // ─── Import ALL gallery images dynamically ───
@@ -61,6 +62,18 @@ const Gallery = () => {
       </div>
 
 
+      {/* ─── Highlights Strip ─── */}
+      <div style={{ background: '#0d0a07', color: 'white', padding: '1.4rem var(--px-main)', borderBottom: '1px solid rgba(200,169,110,0.2)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', maxWidth: '1400px', margin: '0 auto' }}>
+          <p style={{ margin: 0, fontSize: '0.86rem', color: 'rgba(255,255,255,0.75)', fontFamily: "'Montserrat', sans-serif" }}>
+            Real installations &amp; workshop finishes — <strong style={{ color: '#c8a96e' }}>Teak Entrances · Pooja Mandirs · Veneer &amp; CNC Interiors · Custom Frames</strong>
+          </p>
+          <span style={{ fontSize: '0.75rem', letterSpacing: '1.5px', textTransform: 'uppercase', color: '#c8a96e', fontWeight: 700, fontFamily: "'Montserrat', sans-serif" }}>
+            Click any photo to zoom
+          </span>
+        </div>
+      </div>
+
       {/* ─── Masonry Grid ─── */}
       <div style={{ backgroundColor: '#ffffff', padding: 'var(--py-section) var(--px-main)' }}>
         <div style={{ 
@@ -117,6 +130,24 @@ const Gallery = () => {
               </motion.div>
             </motion.div>
           ))}
+        </div>
+      </div>
+
+      {/* ─── Gallery CTA ─── */}
+      <div style={{ background: '#f7f9fc', padding: '4rem var(--px-main)', textAlign: 'center', borderTop: '1px solid #e2e8f0' }}>
+        <h2 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--primary-blue)', fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)', marginBottom: '0.6rem' }}>
+          Like a Design From Our Gallery?
+        </h2>
+        <p style={{ color: 'var(--text-light)', maxWidth: '580px', margin: '0 auto 1.8rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
+          Every door showcased here can be custom-built to your opening dimensions, wood species, and preferred finish at our Bengaluru facility.
+        </p>
+        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link to="/contact" className="btn btn-orange" style={{ textDecoration: 'none' }}>
+            Request This Design →
+          </Link>
+          <Link to="/products" className="btn btn-outline" style={{ textDecoration: 'none' }}>
+            Explore Product Specs
+          </Link>
         </div>
       </div>
 

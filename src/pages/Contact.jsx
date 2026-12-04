@@ -196,6 +196,11 @@ const Contact = () => {
                 content: "jkgroupsince2006@gmail.com",
                 href: "mailto:jkgroupsince2006@gmail.com",
               },
+              {
+                icon: <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />,
+                title: "Showroom & Factory Hours",
+                content: "Monday – Saturday: 9:30 AM – 7:00 PM · Sunday: By Appointment",
+              },
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -372,12 +377,17 @@ const Contact = () => {
                     <select name="subject" value={form.subject} onChange={handleChange} style={{ ...inputStyle, cursor: "pointer" }}>
                       <option value="">Select Category</option>
                       <option value="Teak Wood Doors">Teak Wood Doors</option>
+                      <option value="Pooja Doors">Pooja Doors</option>
                       <option value="Veneer Doors">Veneer Doors</option>
                       <option value="Laminate Doors">Laminate Doors</option>
-                      <option value="WPC Doors">WPC Doors</option>
-                      <option value="Door Frames">Door Frames</option>
-                      <option value="Plywood">Plywood</option>
-                      <option value="Hardware">Hardware</option>
+                      <option value="Micro Coated Doors">Micro Coated Doors</option>
+                      <option value="Primer Doors">Primer Doors</option>
+                      <option value="Memran Doors">Memran Doors</option>
+                      <option value="WPC Doors & Frames">WPC Doors &amp; Frames</option>
+                      <option value="Wooden Door Frames">Wooden Door Frames</option>
+                      <option value="Plywood & Block Board">Plywood &amp; Block Board</option>
+                      <option value="Laminates">Laminates</option>
+                      <option value="Hardware">Locks &amp; Handles</option>
                       <option value="Other">Other</option>
                     </select>
                   </div>
@@ -428,6 +438,32 @@ const Contact = () => {
               </form>
             )}
           </motion.div>
+        </div>
+
+        {/* ── How We Assist You Strip ── */}
+        <div style={{ maxWidth: "1200px", margin: "4.5rem auto 0", paddingTop: "3.5rem", borderTop: "1px solid #e2e8f0" }}>
+          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
+            <p style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "var(--primary-orange)", fontWeight: 700, marginBottom: "0.4rem", fontFamily: "'Montserrat', sans-serif" }}>
+              Showroom &amp; Trade Support
+            </p>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 3vw, 2.1rem)", color: "var(--primary-blue)", margin: 0 }}>
+              What Happens After You Reach Out
+            </h2>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "1.5rem" }}>
+            {[
+              { step: "01", title: "Material & Design Guidance", desc: "Share your room list or elevation plans and our specialists recommend the right teak, veneer, laminate, or WPC build." },
+              { step: "02", title: "Detailed Itemized Quote", desc: "Receive transparent factory-direct pricing covering door shutters, custom frames, finishes, and matching hardware within 1 business day." },
+              { step: "03", title: "Sample & Showroom Visit", desc: "Inspect timber grains, micro-coated finishes, carved Pooja samples, and laminate swatches in person at Aduru, Bidarahalli." },
+              { step: "04", title: "Bengaluru & South India Delivery", desc: "Carefully packed dispatch and coordinated delivery across Bengaluru and project sites throughout South India." },
+            ].map((box) => (
+              <div key={box.step} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "1.6rem" }}>
+                <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", fontWeight: 700, color: "var(--primary-orange)" }}>{box.step}</span>
+                <h3 style={{ color: "var(--primary-blue)", fontSize: "1rem", margin: "0.4rem 0 0.5rem", fontFamily: "'Playfair Display', serif" }}>{box.title}</h3>
+                <p style={{ color: "var(--text-light)", fontSize: "0.86rem", lineHeight: 1.65, margin: 0 }}>{box.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </AnimatedPage>
