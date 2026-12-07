@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import AnimatedPage from '../components/AnimatedPage';
-import Typewriter from '../components/Typewriter';
 import QuickStats from '../components/QuickStats';
+import SeasoningPlantSection from '../components/SeasoningPlantSection';
 import bannerImg from '../assets/banner.png';
 
 // ─── real gallery images for home preview ───
@@ -55,19 +55,18 @@ const CinematicHero = () => {
         animate="visible"
         style={{
           position: 'absolute', zIndex: 2,
-          top: '50%', left: 'var(--px-main)',
+          top: '50%', left: 'var(--px-main)', right: 'var(--px-main)',
           transform: 'translateY(-50%)',
-          maxWidth: '640px',
+          maxWidth: '780px',
         }}
       >
         <motion.p variants={fadeUp} style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.7rem', letterSpacing: '4px', textTransform: 'uppercase', color: '#c8a96e', marginBottom: '1rem', fontWeight: 700 }}>
           Wooden Doors &amp; Frames · Manufacturing Hub
         </motion.p>
-        <motion.h1 variants={fadeUp} style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(2.4rem, 5.5vw, 4.2rem)', fontWeight: 700, color: '#fff', lineHeight: 1.1, marginBottom: '1.2rem', letterSpacing: '-0.5px' }}>
-          <Typewriter text="Crafting " cursor={false} delay={300} />
-          <span style={{ color: '#b8935c' }}><Typewriter text="Luxury" cursor={false} delay={700} /></span><br />
-          <Typewriter text="Premium " cursor={false} delay={1000} />
-          <span style={{ color: '#b8935c' }}><Typewriter text="Doors & Frames" delay={1400} /></span>
+        <motion.h1 variants={fadeUp} style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.85rem, 4.2vw, 3.4rem)', fontWeight: 700, color: '#fff', lineHeight: 1.15, marginBottom: '1.2rem', letterSpacing: '-0.5px' }}>
+          <span style={{ color: '#b8935c' }}>JK GROUP</span> – Leading{' '}
+          <span style={{ color: '#b8935c' }}>Wooden Door &amp; Door Frame</span>{' '}
+          Manufacturer in Bengaluru
         </motion.h1>
         <motion.p variants={fadeUp} style={{ fontFamily: "'Playfair Display', serif", fontStyle: 'italic', fontSize: '1.1rem', color: 'rgba(255,255,255,0.5)', marginBottom: '2.5rem', lineHeight: 1.6 }}>
           Since 2006 — Bengaluru's finest door manufacturing house.
@@ -318,6 +317,27 @@ const ReviewsSection = () => (
         </motion.div>
       ))}
     </div>
+
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      style={{ textAlign: 'center', marginTop: '2.5rem' }}
+    >
+      <a
+        href="https://g.page/r/CXmVJSWDAHKfEBM/review"
+        target="_blank"
+        rel="noreferrer"
+        className="btn btn-outline"
+        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none' }}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+        </svg>
+        Leave Us a Google Review →
+      </a>
+    </motion.div>
   </section>
 );
 
@@ -477,12 +497,12 @@ const Home = () => {
           </motion.div>
           <div className="why-grid">
             {[
-              { title: 'Unmatched Raw Materials', desc: 'We source A-grade seasoned Burma & plantation teak, natural book-matched veneers, IS-certified plywood, and virgin-polymer WPC for lasting structural integrity.' },
-              { title: 'Custom Manufacturing', desc: 'Non-standard opening sizes, custom frame wall sections, CNC-routed grooves, Vastu Pooja doors, and tailored polish shades built strictly to your site schedule.' },
-              { title: 'In-House Bengaluru Factory', desc: 'Manufactured at our Aduru, Bidarahalli facility with hydraulic hot presses, CNC routers, and dedicated polishing bays—giving you factory-direct quality control.' },
-              { title: 'Kiln-Seasoned & Treated', desc: 'Every timber batch is scientifically kiln-seasoned to optimal moisture levels and treated against termites, borers, and seasonal warping.' },
-              { title: 'On-Time Project Delivery', desc: 'Streamlined batch production and safe site logistics ensure villas, apartments, and interior fit-outs stay right on schedule.' },
-              { title: 'Up to 10-Year Warranty', desc: 'Backed by transparent manufacturing warranties—10 years on Teak & WPC doors, 7 years on Veneer & Frames, and 5 years on Laminate doors.' }
+              { title: 'Experienced Door Manufacturing Professionals', desc: 'Backed by over 18 years of focused expertise since 2006, our skilled artisans, engineers, and designers craft doors and frames at our Aduru, Bidarahalli facility in Bengaluru.' },
+              { title: 'Premium Quality Materials', desc: 'We source A-grade seasoned teakwood, mahogany, salwood, natural book-matched veneers, IS-certified plywood, 3core & phenolic base laminates, and virgin-polymer WPC.' },
+              { title: 'Precision Manufacturing and Finishing', desc: 'Every shutter and frame undergoes kiln seasoning, hydraulic hot pressing, CNC routing, and multi-coat hand polishing for flawless tolerances and surface depth.' },
+              { title: 'Reliable Manufacturing and Supply', desc: 'Streamlined batch production and safe site logistics guarantee timely delivery for homeowners, PGs, hotels, builders, and commercial properties across Bengaluru & South India.' },
+              { title: 'Customer-Focused Service', desc: 'From consultation and custom sizing to hardware mortising and after-sales support, we guide every client with transparent pricing and dedicated project care.' },
+              { title: 'Kiln-Seasoned & Up to 10-Yr Warranty', desc: 'In-house thermal seasoning protects against warping and pests, backed by up to 10-year manufacturing warranties across our door and frame ranges.' }
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -525,7 +545,7 @@ const Home = () => {
           {[
             { tag: 'Main Entrances & Villas', title: 'Solid Teak Wood Doors', desc: 'Statement entryways crafted from A-grade seasoned teak with raised panels, carvings, and natural oil or PU finishes.', to: '/products/2' },
             { tag: 'Sacred Mandirs', title: 'Carved Pooja Doors', desc: 'Vastu-aligned teak mandir doors with Om & Lotus motifs, acoustic brass bells, and warm backlit glow slits.', to: '/products/13' },
-            { tag: 'Bedrooms & Living', title: 'Veneer, Laminate & Micro-Coated', desc: 'Book-matched natural veneers, scratch-resistant HPL laminates, and sleek micro-coated doors for modern interiors.', to: '/products/3' },
+            { tag: 'Bedrooms & Living', title: 'Veneer, Laminate & Micro-Coated', desc: 'Book-matched natural veneers, scratch-resistant 3core laminate doors, and sleek micro-coated doors for modern interiors.', to: '/products/3' },
             { tag: 'Bathrooms & Balconies', title: '100% Waterproof WPC Doors', desc: 'Virgin-polymer WPC doors and matching frames that never swell, rot, or suffer termite damage in wet areas.', to: '/products/8' },
           ].map((space, idx) => (
             <motion.div
@@ -559,12 +579,86 @@ const Home = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Highlighted PG, Hotels & Commercial Supply Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          style={{
+            maxWidth: '1200px',
+            margin: '3rem auto 0',
+            padding: '2.5rem',
+            borderRadius: '14px',
+            background: 'linear-gradient(135deg, #16100a 0%, #2a1d11 100%)',
+            border: '1.5px solid rgba(200,169,110,0.45)',
+            boxShadow: '0 20px 45px rgba(0,0,0,0.12)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '2rem',
+            color: '#fff',
+          }}
+        >
+          <div style={{ maxWidth: '680px' }}>
+            <span style={{
+              display: 'inline-block',
+              fontSize: '0.68rem',
+              letterSpacing: '2.5px',
+              textTransform: 'uppercase',
+              color: '#16100a',
+              background: '#c8a96e',
+              padding: '0.3rem 0.75rem',
+              borderRadius: '3px',
+              fontWeight: 800,
+              marginBottom: '0.9rem',
+              fontFamily: "'Montserrat', sans-serif",
+            }}>
+              Bulk &amp; Commercial Supply · Highlight
+            </span>
+            <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.4rem, 3vw, 2rem)', color: '#fff', margin: '0 0 0.75rem', lineHeight: 1.25 }}>
+              Doors, Door Frames &amp; Interior Materials for PGs, Hotels &amp; Commercial Properties
+            </h3>
+            <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '0.94rem', lineHeight: 1.75, marginBottom: '1.25rem' }}>
+              We supply bulk quantities of 3core laminate doors, micro-coated &amp; waterproof WPC doors, Mahogany / Salwood / Teakwood door frames, BWR/BWP plywood, block boards, phenolic base laminates, and architectural hardware tailored for multi-room developments.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+              {['PGs & Co-Living Hostels', 'Hotels & Resorts', 'Commercial Offices & Retail', 'Floor-Wise Bulk Delivery'].map((tag) => (
+                <span key={tag} style={{
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  color: '#c8a96e',
+                  border: '1px solid rgba(200,169,110,0.35)',
+                  background: 'rgba(200,169,110,0.08)',
+                  padding: '0.35rem 0.75rem',
+                  borderRadius: '20px',
+                  fontFamily: "'Montserrat', sans-serif",
+                }}>
+                  ✦ {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', minWidth: '220px' }}>
+            <Link to="/contact" className="btn btn-orange" style={{ textAlign: 'center', justifyContent: 'center' }}>
+              Get Bulk Project Quote →
+            </Link>
+            <Link to="/products" className="btn" style={{ textAlign: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.25)' }}>
+              View Doors &amp; Materials
+            </Link>
+          </div>
+        </motion.div>
       </section>
 
 
 
       {/* ─── END-TO-END DOOR SOLUTIONS ─── */}
       <EndToEndSection />
+
+      {/* ─── IN-HOUSE WOOD SEASONING PLANT ─── */}
+      <SeasoningPlantSection />
 
       {/* ─── OUR PROCESS ─── */}
       <ProcessSection />

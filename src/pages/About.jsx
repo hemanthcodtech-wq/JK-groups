@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Typewriter from "../components/Typewriter";
 import StatsSection from "../components/StatsSection";
+import SeasoningPlantSection from "../components/SeasoningPlantSection";
 
 // ─── SVG Icons ───
 const IconTrophy = () => (
@@ -283,7 +284,7 @@ const About = () => {
                 marginBottom: "1.5rem",
               }}
             >
-              From our manufacturing facility and showroom at Aduru Village, Bidarahalli, Bengaluru, we bring together kiln-seasoned A-grade teak, book-matched veneers, high-pressure laminates, virgin-polymer WPC, and modern CNC manufacturing to serve over 5,000 homeowners, architects, interior designers, and builders.
+              From our manufacturing facility and showroom at Aduru Village, Bidarahalli, Bengaluru, we bring together kiln-seasoned A-grade teak, book-matched veneers, 3core and phenolic base laminates, virgin-polymer WPC, and modern CNC manufacturing to serve over 5,000 homeowners, architects, interior designers, and builders.
             </p>
             <p
               style={{
@@ -751,6 +752,9 @@ const About = () => {
       {/* ─── Stats Strip ─── */}
       <StatsSection />
 
+      {/* ─── In-House Wood Seasoning Plant ─── */}
+      <SeasoningPlantSection />
+
       {/* ─── Bengaluru Manufacturing & Quality Standards ─── */}
       <div style={{ padding: "var(--py-section) var(--px-main)", backgroundColor: "#fff" }}>
         <div style={{ maxWidth: "1150px", margin: "0 auto" }}>
@@ -775,7 +779,7 @@ const About = () => {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: "1.5rem" }}>
             {[
               { step: "01", title: "Timber Selection & Seasoning", desc: "Raw teak and hardwood logs are graded for grain density and kiln-seasoned to optimal moisture levels to eliminate warping." },
-              { step: "02", title: "Hydraulic Hot Pressing", desc: "Veneers, HPL laminates, and core layers are bonded under uniform hydraulic heat and pressure using waterproof phenolic resins." },
+              { step: "02", title: "Hydraulic Hot Pressing", desc: "Veneers, 3core & phenolic base laminates, and core layers are bonded under uniform hydraulic heat and pressure using waterproof phenolic resins." },
               { step: "03", title: "CNC Precision & Carving", desc: "Computer-guided routing delivers exact grooves, lock mortises, and rebate tolerances, paired with hand-carving on signature teak & Pooja doors." },
               { step: "04", title: "Multi-Point Inspection", desc: "Every finished shutter and frame passes dimensional, flatness, surface-finish, and hardware-fitment checks before protective dispatch." },
             ].map((item, idx) => (
@@ -808,13 +812,42 @@ const About = () => {
             </h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "1.75rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: "1.75rem" }}>
             {[
+              { title: "PGs, Hotels & Commercial Properties", desc: "End-to-end bulk supply of durable room doors, waterproof bathroom WPC doors, wooden door frames, plywood, laminates, and locks for PGs, hostels, hotels, and commercial spaces.", cta: "Request Bulk Supply Quote", to: "/contact", highlight: true },
               { title: "Homeowners & Luxury Villas", desc: "End-to-end consultation from wood selection and Vastu Pooja door design to custom polishing and site installation.", cta: "Explore Doors", to: "/products" },
               { title: "Architects & Interior Designers", desc: "Custom CNC patterns, book-matched veneers, curated laminate swatches, and sample support tailored to your design boards.", cta: "View Catalogues", to: "/catalogue" },
               { title: "Builders & Developers", desc: "Consistent batch quality, scheduled floor-wise dispatches, competitive trade pricing, and dedicated project coordination.", cta: "Request Trade Quote", to: "/contact" },
             ].map((p) => (
-              <div key={p.title} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "2rem", display: "flex", flexDirection: "column" }}>
+              <div
+                key={p.title}
+                style={{
+                  background: p.highlight ? "#fff9f3" : "#fff",
+                  border: p.highlight ? "1.5px solid var(--primary-orange)" : "1px solid #e2e8f0",
+                  borderRadius: "12px",
+                  padding: "2rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  boxShadow: p.highlight ? "0 10px 30px rgba(245,134,52,0.08)" : "none",
+                }}
+              >
+                {p.highlight && (
+                  <span style={{
+                    alignSelf: "flex-start",
+                    fontSize: "0.66rem",
+                    letterSpacing: "1.5px",
+                    textTransform: "uppercase",
+                    color: "#fff",
+                    background: "var(--primary-orange)",
+                    padding: "0.25rem 0.6rem",
+                    borderRadius: "4px",
+                    fontWeight: 700,
+                    marginBottom: "0.75rem",
+                    fontFamily: "'Montserrat', sans-serif",
+                  }}>
+                    Bulk Commercial Supply
+                  </span>
+                )}
                 <h3 style={{ fontFamily: "'Playfair Display', serif", color: "var(--primary-blue)", fontSize: "1.2rem", marginBottom: "0.75rem" }}>{p.title}</h3>
                 <p style={{ color: "var(--text-light)", fontSize: "0.92rem", lineHeight: 1.7, flexGrow: 1, marginBottom: "1.25rem" }}>{p.desc}</p>
                 <Link to={p.to} style={{ color: "var(--primary-orange)", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none", fontFamily: "'Montserrat', sans-serif" }}>

@@ -62,6 +62,15 @@ const laminateDoorImages = sortGlobImages(
 const laminateSheetImages = sortGlobImages(
   import.meta.glob('./assets/Products/lamin/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' })
 );
+const waterproofDoorModules = import.meta.glob('./assets/waterproof/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
+const waterproofDoorImages = Object.entries(waterproofDoorModules)
+  .sort(([a], [b]) => {
+    const aFeatured = a.includes('12.04.30 PM (1)') ? -1 : 0;
+    const bFeatured = b.includes('12.04.30 PM (1)') ? -1 : 0;
+    if (aFeatured !== bFeatured) return aFeatured - bFeatured;
+    return a.localeCompare(b, undefined, { numeric: true });
+  })
+  .map(([, mod]) => mod);
 
 const commonGallery = [g1, g2, g3];
 const alternativeGallery = [g4, g5, g6];
@@ -70,21 +79,21 @@ export const products = [
   {
     id: 1,
     title: "Wooden Frames",
-    description: "Precision-milled seasoned teak & hardwood door frames engineered for structural stability and exact shutter fit.",
+    description: "Precision-milled seasoned Mahogany, Salwood, and Teakwood door frames engineered for structural stability and exact shutter fit.",
     category: "Frames",
     image: imgWoodenFrames,
     tagline: "The Foundation of Every Great Door.",
-    fullDescription: "A great door deserves an equally great frame. JK Group's Wooden Frames (Chowkhats) are precision-milled from kiln-seasoned A-grade teak and select structural hardwoods to deliver long-term load-bearing strength, crisp rabbet edges, and an exact, rattle-free shutter fit.\n\nEach frame is treated against borers and termites, smoothly planed on CNC moulders, and available in single-rebate, double-rebate, and decorative architrave profiles. Pre-mortised hardware recesses and custom wall-thickness sections ensure fast, accurate site installation across residential villas, apartments, and commercial interiors—backed by a 7-year warranty.",
+    fullDescription: "A great door deserves an equally great frame. JK Group's Wooden Frames (Chowkhats) are precision-milled from kiln-seasoned Mahogany, Salwood, and Teakwood timber to deliver long-term load-bearing strength, crisp rabbet edges, and an exact, rattle-free shutter fit.\n\nEach frame is treated against borers and termites, smoothly planed on CNC moulders, and available in single-rebate, double-rebate, and decorative architrave profiles. Pre-mortised hardware recesses and custom wall-thickness sections ensure fast, accurate site installation across residential villas, apartments, and commercial interiors—backed by a 7-year warranty.",
     features: [
       "Precision CNC-Milled Rebate Profiles",
-      "Kiln-Seasoned Teak & Hardwood Options",
+      "Available in Mahogany, Salwood & Teakwood",
       "Anti-Termite & Borer Treated Timber",
       "Custom Wall Thickness & Architraves",
       "Pre-Drilled & Mortised Hardware Ready",
       "7-Year Manufacturing Warranty"
     ],
     specs: {
-      material: "Seasoned Teak / Select Hardwood",
+      material: "Seasoned Mahogany, Salwood & Teakwood",
       profile: "Single / Double Rebate & Architrave",
       thickness: "Custom Wall Section (75mm–150mm+)",
       finish: "Planed Smooth / Ready-to-Polish",
@@ -176,13 +185,13 @@ export const products = [
   {
     id: 4,
     title: "Laminate Doors",
-    description: "Scratch, stain & impact-resistant HPL laminate doors on seasoned flush cores.",
+    description: "Scratch, stain & impact-resistant 3core laminate doors on seasoned flush cores.",
     category: "Doors",
     image: laminateDoorImages[0] || imgLaminate,
     tagline: "Bold Designs. Zero Compromise.",
-    fullDescription: "Engineered for everyday durability and contemporary appeal, JK Group's Laminate Doors feature premium high-pressure decorative laminates (HPL) bonded seamlessly to a robust, seasoned flush plywood core. The dense outer skin resists scratches, stains, impacts, and daily wear, making them effortless to clean without any periodic polishing.\n\nAvailable in an extensive curated palette of realistic wood grains, tactile stone textures, matte solids, and designer metallic-line patterns, our Laminate Doors provide reliable performance across apartments, villas, offices, and hospitality projects—backed by a 5-year warranty.",
+    fullDescription: "Engineered for everyday durability and contemporary appeal, JK Group's Laminate Doors feature premium 3core decorative laminates bonded seamlessly to a robust, seasoned flush plywood core. The dense outer skin resists scratches, stains, impacts, and daily wear, making them effortless to clean without any periodic polishing.\n\nAvailable in an extensive curated palette of realistic wood grains, tactile stone textures, matte solids, and designer metallic-line patterns, our Laminate Doors provide reliable performance across apartments, villas, offices, and hospitality projects—backed by a 5-year warranty.",
     features: [
-      "High-Pressure Laminate (HPL) Skin",
+      "3core Laminate Surface Skin",
       "Scratch, Stain & Impact Resistant",
       "Seasoned Flush Plywood Core",
       "Zero Polishing & Easy to Wipe Clean",
@@ -190,10 +199,10 @@ export const products = [
       "5-Year Manufacturing Warranty"
     ],
     specs: {
-      material: "High-Pressure Laminate on Flush Core",
+      material: "3core Laminate on Flush Core",
       core: "Kiln-Seasoned Hardwood / BWP Core",
       thickness: "30mm / 38mm",
-      finish: "Suede, Matte, Gloss & Textured HPL",
+      finish: "Suede, Matte, Gloss & Textured 3core",
       sizes: "Custom",
       application: "Residential Bedrooms, Apartments & Offices",
       warranty: "5 Years"
@@ -202,12 +211,12 @@ export const products = [
   },
   {
     id: 5,
-    title: "Micro Coated Doors",
+    title: "Micro-Coated Doors",
     description: "Multi-layer factory micro-coated doors with silky smooth, humidity-resistant finish.",
     category: "Doors",
     image: m3,
     tagline: "Modern Precision Coating.",
-    fullDescription: "JK Group's Micro Coated Doors are factory-finished using multi-layer precision micro-coating technology to create an ultra-smooth, uniform, and refined surface. Applied over a calibrated, high-density engineered wood core, the cured micro-coat seals the door face against ambient humidity, minor surface scuffs, and UV fading.\n\nDesigned for projects seeking a sleek, ready-to-install architectural look without on-site painting delays, these doors deliver consistent colour depth and crisp edge detailing across single residences and large multi-unit developments alike.",
+    fullDescription: "JK Group's Micro-Coated Doors are factory-finished using multi-layer precision micro-coating technology to create an ultra-smooth, uniform, and refined surface. Applied over a calibrated, high-density engineered wood core, the cured micro-coat seals the door face against ambient humidity, minor surface scuffs, and UV fading.\n\nDesigned for projects seeking a sleek, ready-to-install architectural look without on-site painting delays, these doors deliver consistent colour depth and crisp edge detailing across single residences and large multi-unit developments alike.",
     features: [
       "Multi-Layer Precision Micro Coating",
       "Silky Ultra-Smooth Factory Finish",
@@ -254,12 +263,12 @@ export const products = [
   },
   {
     id: 7,
-    title: "Memran Doors",
+    title: "Membrane Doors",
     description: "Seamless vacuum-pressed PVC membrane doors with CNC-routed 3D embossed profiles.",
     category: "Doors",
     image: imgMemran,
     tagline: "Seamless Membrane Finish.",
-    fullDescription: "Manufactured using high-pressure vacuum membrane pressing, JK Group's Memran Doors wrap durable, flexible PVC decorative foil seamlessly around precision CNC-routed 3D door profiles. Because the foil wraps continuously over raised panels, curves, and edges, there are no exposed edge-banding joints—preventing peeling and moisture ingress.\n\nBuilt over a high-density engineered core for smooth hinge holding and dimensional accuracy, Memran Doors offer classic panelled elegance and modern geometric embossing in rich wood-grain and matte shades at exceptional value.",
+    fullDescription: "Manufactured using high-pressure vacuum membrane pressing, JK Group's Membrane Doors wrap durable, flexible PVC decorative foil seamlessly around precision CNC-routed 3D door profiles. Because the foil wraps continuously over raised panels, curves, and edges, there are no exposed edge-banding joints—preventing peeling and moisture ingress.\n\nBuilt over a high-density engineered core for smooth hinge holding and dimensional accuracy, Membrane Doors offer classic panelled elegance and modern geometric embossing in rich wood-grain and matte shades at exceptional value.",
     features: [
       "Seamless Vacuum-Pressed PVC Foil",
       "Precision CNC-Routed 3D Embossed Profiles",
@@ -280,10 +289,10 @@ export const products = [
   },
   {
     id: 8,
-    title: "WPC Door and Frames",
+    title: "WPC Doors and Frames",
     description: "100% waterproof, termite-proof virgin-polymer WPC doors and matching frames.",
     category: "WPC",
-    image: imgWpc,
+    image: "/wpc.png",
     tagline: "Built to Withstand.",
     fullDescription: "Engineered from a high-density blend of virgin polymer resin and fine wood fibres, JK Group's WPC (Wood-Plastic Composite) Doors and Frames are built for areas where conventional timber struggles. Completely 100% waterproof, termite-proof, and borer-proof, they never swell, rot, delaminate, or warp—even under constant exposure to water and steam.\n\nPaired with solid extruded WPC door frames that offer strong screw-holding capacity and clean mitred joinery, this range is the ideal long-life solution for bathrooms, utility rooms, balconies, coastal homes, and commercial wet zones—backed by our 10-year warranty.",
     features: [
@@ -302,7 +311,34 @@ export const products = [
       application: "Bathrooms, Balconies, Utility & Wet Areas",
       warranty: "10 Years"
     },
-    gallery: [imgWpc, imgWpcOld, imgWpcFrames, ...alternativeGallery]
+    gallery: ["/wpc.png", imgWpc, imgWpcOld, imgWpcFrames, ...alternativeGallery]
+  },
+  {
+    id: 14,
+    title: "Plywood and Doors Frames",
+    description: "BWR & BWP grade 100% Gurjan & Neem plywood paired with seasoned Mahogany, Salwood & Teakwood door frames.",
+    category: "Frames",
+    image: waterproofDoorImages[0] || imgWpc,
+    tagline: "Waterproof Plywood & Precision Door Frames.",
+    fullDescription: "Combining JK Group's BWR and BWP grade waterproof plywood sheets with precision-crafted wooden door frames, this range delivers complete structural reliability for residential and commercial interiors. Our 100% Gurjan wood face, pinewood, and neem-wood core plywood sheets conform to IS:303 and IS:1659 standards with Vacuum Pressure Treatment (VPT) and a 25-year warranty.\n\nPaired with our workshop-milled Mahogany, Salwood, and Teakwood door frames featuring accurate mortise-and-tenon joinery and anti-termite treatment, you get matched, moisture-resilient timber foundations built to last across every room.",
+    features: [
+      "100% Gurjan Face & Neem/Pine Core Plywood",
+      "BWR & BWP Waterproof Grade (IS:303 / IS:1659)",
+      "Seasoned Mahogany, Salwood & Teakwood Frames",
+      "Precision Mortise & Tenon Frame Joinery",
+      "VPT Borer & Termite Resistant Treatment",
+      "25-Year Warranty on Waterproof Plywood"
+    ],
+    specs: {
+      material: "Gurjan / Neem Plywood & Mahogany, Salwood, Teakwood Frames",
+      grade: "BWR / BWP Waterproof Grade (IS:303 / IS:1659)",
+      treatment: "Vacuum Pressure Treated (VPT) & Kiln-Seasoned",
+      thickness: "Plywood 6mm–19mm / Frames Custom Wall Section",
+      sizes: "8x4 ft Sheets & Custom Frame Dimensions",
+      application: "Door Frames, Flush Shutters, Kitchens & Wet Areas",
+      warranty: "25 Years (Plywood) / 7 Years (Frames)"
+    },
+    gallery: waterproofDoorImages
   },
   {
     id: 9,
@@ -359,13 +395,13 @@ export const products = [
   {
     id: 11,
     title: "Laminates",
-    description: "Curated decorative HPL laminate sheets in suede, matte, solid & wood-grain textures for doors and interiors.",
+    description: "Curated decorative phenolic base laminate sheets in suede, matte, solid & wood-grain textures for doors and interiors.",
     category: "Materials",
     image: laminateSheetImages[0] || imgLaminates,
     tagline: "Endless Design Possibilities.",
-    fullDescription: "Explore JK Group's curated collection of decorative High-Pressure Laminate (HPL) sheets crafted from resin-impregnated kraft and décor papers cured under intense heat and pressure. Engineered for both door surfacing and bespoke interior cabinetry, our laminates deliver vibrant colour depth, realistic tactile grains, and lasting surface resilience.\n\nResistant to scratches, household stains, heat, and daily abrasion, our 1mm decorative sheets and liner laminates are available across suede finishes (5101-SF, 5108-SF, 5223-SF), rich wood grains, linen weaves, and contemporary solids.",
+    fullDescription: "Explore JK Group's curated collection of decorative phenolic base laminate sheets crafted from phenolic resin-impregnated kraft and décor papers cured under intense heat and pressure. Engineered for both door surfacing and bespoke interior cabinetry, our laminates deliver vibrant colour depth, realistic tactile grains, and lasting surface resilience.\n\nResistant to scratches, household stains, heat, and daily abrasion, our 1mm decorative sheets and liner laminates are available across suede finishes (5101-SF, 5108-SF, 5223-SF), rich wood grains, linen weaves, and contemporary solids.",
     features: [
-      "1mm High-Pressure Decorative Sheets",
+      "1mm Phenolic Base Decorative Sheets",
       "Suede, Matte, Gloss & Linen Textures",
       "Scratch, Stain & Abrasion Resistant",
       "Heat & Everyday Moisture Resistant",
@@ -373,7 +409,7 @@ export const products = [
       "Ideal for Doors, Kitchens & Cabinetry"
     ],
     specs: {
-      material: "Melamine & Phenolic Resin Kraft Paper",
+      material: "Phenolic Base Kraft & Melamine Décor Paper",
       thickness: "1.0mm (0.8mm Liner Options)",
       finish: "Suede (SF), Matte, Gloss & Textured",
       sizes: "8x4 ft Standard Sheet",

@@ -63,6 +63,18 @@ const Footer = () => {
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
               </svg>
             </a>
+            <a
+              href="https://g.page/r/CXmVJSWDAHKfEBM/review"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Google Business Profile Review"
+              title="Review JK Group on Google"
+              className="footer-social-btn"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+              </svg>
+            </a>
           </div>
         </div>
         
@@ -92,7 +104,7 @@ const Footer = () => {
           <ul style={{ lineHeight: '1.6' }}>
             <li style={{ marginBottom: '1rem' }}>
               <strong style={{ color: 'white', display: 'block', marginBottom: '0.2rem' }}>Visit Us</strong>
-              Sy #63/3, Near Paramount Sanskruti Public School, Aduru Village, Bidarahalli, Bengaluru - 560049
+              Sy # 62/3, Near Paramount Sankriti Public School, Aduru Village, Bidarahalli, Bileshivale Main Road, Bengaluru, Karnataka 560049
               <div>
                 <a
                   href="https://maps.app.goo.gl/DjEtuXbZuEy96xuk7?g_st=awb"
@@ -101,6 +113,16 @@ const Footer = () => {
                   className="footer-map-link"
                 >
                   View on Google Maps →
+                </a>
+              </div>
+              <div>
+                <a
+                  href="https://g.page/r/CXmVJSWDAHKfEBM/review"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-map-link"
+                >
+                  Leave a Google Review →
                 </a>
               </div>
             </li>

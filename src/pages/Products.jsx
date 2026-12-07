@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Typewriter from "../components/Typewriter";
+import SeasoningPlantSection from "../components/SeasoningPlantSection";
 import { products } from '../productsData';
 
 const filters = [
@@ -31,6 +32,12 @@ const Products = () => {
       : activeFilter === "Doors"
       ? products.filter(
           (p) => p.category === "Doors" || p.subCategory === "Pooja Doors"
+        )
+      : activeFilter === "Materials"
+      ? products.filter(
+          (p) =>
+            p.category === "Materials" ||
+            p.title.toLowerCase().includes("plywood")
         )
       : products.filter((p) => p.category === activeFilter);
 
@@ -118,8 +125,8 @@ const Products = () => {
           {[
             { label: "Custom Sizing", sub: "Made to exact site dimensions" },
             { label: "Kiln-Seasoned Cores", sub: "Zero warping & termite treated" },
+            { label: "PGs, Hotels & Commercial", sub: "Bulk doors, frames & materials" },
             { label: "Factory Direct", sub: "Aduru, Bengaluru manufacturing" },
-            { label: "Up to 10-Yr Warranty", sub: "Coverage on doors & frames" },
           ].map((item) => (
             <div key={item.label} style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <span style={{ color: "#c8a96e", fontSize: "1rem" }}>✦</span>
@@ -318,15 +325,15 @@ const Products = () => {
             gap: "1.5rem",
           }}
         >
-          <div style={{ maxWidth: "620px" }}>
+          <div style={{ maxWidth: "660px" }}>
             <p style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#c8a96e", fontWeight: 700, marginBottom: "0.5rem", fontFamily: "'Montserrat', sans-serif" }}>
-              Bespoke &amp; Bulk Manufacturing
+              PGs · Hotels · Commercial Properties · Bulk Supply
             </p>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.4rem, 3vw, 2rem)", color: "#fff", marginBottom: "0.6rem" }}>
-              Need Custom Sizes, Carvings, or Builder Project Pricing?
+              Supplying Doors, Door Frames &amp; Materials for PGs, Hotels &amp; Commercial Projects
             </h2>
-            <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.93rem", lineHeight: 1.7, margin: 0 }}>
-              Share your architectural door schedule or site measurements with our Bengaluru team for custom thicknesses, CNC grooves, Vastu pooja proportions, and trade quotes.
+            <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.93rem", lineHeight: 1.7, margin: 0 }}>
+              Outfitting a PG building, hotel, office complex, or residential project? Share your door schedule or material list with our Bengaluru team for custom sizes, Mahogany/Salwood/Teakwood &amp; WPC frames, plywood, laminates, and factory-direct bulk pricing.
             </p>
           </div>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
@@ -339,6 +346,9 @@ const Products = () => {
           </div>
         </motion.div>
       </div>
+
+      {/* In-House Wood Seasoning Plant */}
+      <SeasoningPlantSection />
     </AnimatedPage>
   );
 };

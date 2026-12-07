@@ -2,6 +2,7 @@ import AnimatedPage from "../components/AnimatedPage";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Typewriter from "../components/Typewriter";
+import SeasoningPlantSection from "../components/SeasoningPlantSection";
 
 const IconFactory = () => (
   <svg
@@ -103,34 +104,34 @@ const IconHandshake = () => (
 
 const reasons = [
   {
-    icon: <IconFactory />,
-    title: "In-House Manufacturing",
-    desc: "Every door and frame is manufactured at our own facility in Bengaluru. No outsourcing — complete quality control from raw material to finished product.",
+    icon: <IconDoor />,
+    title: "Experienced Door Manufacturing Professionals",
+    desc: "Over 18+ years of focused door and frame manufacturing expertise since 2006 at our Bengaluru facility—bringing seasoned craftsmanship and engineering mastery to every order.",
   },
   {
     icon: <IconLeaf />,
-    title: "Premium Raw Materials",
-    desc: "We source only certified, sustainably harvested teak, hardwood and engineered materials. Every batch is inspected before entering production.",
+    title: "Premium Quality Materials",
+    desc: "We source certified teakwood, mahogany, salwood, natural veneers, IS-certified plywood, 3core & phenolic base laminates, and virgin-polymer WPC—every batch inspected before production.",
+  },
+  {
+    icon: <IconFactory />,
+    title: "Precision Manufacturing and Finishing",
+    desc: "In-house thermal kiln seasoning, hydraulic hot pressing, CNC routing, and artisanal polishing ensure exact dimensional fit and long-lasting finishes.",
   },
   {
     icon: <IconRuler />,
-    title: "Custom Manufacturing",
-    desc: "Non-standard sizes, unique profiles, custom finishes — we manufacture to your exact specifications. No compromise on fit or finish.",
+    title: "Reliable Manufacturing and Supply",
+    desc: "Consistent quality control and scheduled dispatches for individual homes, PGs, hotels, builders, and commercial properties across Bengaluru and South India.",
   },
   {
     icon: <IconPalette />,
-    title: "Modern Designs",
-    desc: "Our design team stays ahead of architectural trends. From minimalist flush doors to ornate carved panels, we offer designs for every style.",
-  },
-  {
-    icon: <IconDoor />,
-    title: "Door & Frame Expertise",
-    desc: "We are specialists — not generalists. Doors and frames are our core expertise, built over 18+ years of focused manufacturing experience.",
+    title: "Custom Designs & Sizing",
+    desc: "Non-standard opening sizes, unique CNC profiles, Vastu Pooja doors, and custom polish shades built strictly to your architectural specifications.",
   },
   {
     icon: <IconHandshake />,
-    title: "Customer-First Service",
-    desc: "From first enquiry to post-installation support, our team is with you at every step. We build long-term relationships, not one-time transactions.",
+    title: "Customer-Focused Service",
+    desc: "From first enquiry and timber consultation to delivery and post-installation support, our team builds lasting relationships with every client.",
   },
 ];
 
@@ -357,6 +358,9 @@ const WhyJKGroup = () => (
         </motion.p>
       </div>
     </section>
+
+    {/* In-House Wood Seasoning Plant */}
+    <SeasoningPlantSection dark />
 
     {/* Door Comparison Guide */}
     <section style={{ padding: "5rem var(--px-main)", backgroundColor: "#fff" }}>

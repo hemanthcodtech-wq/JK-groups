@@ -6,7 +6,7 @@ import Typewriter from "../components/Typewriter";
 const faqs = [
   {
     q: "What types of doors does JK Group manufacture?",
-    a: "We manufacture a complete range of doors including Solid Teak Wood Doors, Vastu-compliant Carved Pooja Doors, Natural Veneer Doors, High-Pressure Laminate (HPL) Doors, Micro Coated Doors, Factory Primer Doors, PVC Memran Doors, and 100% Waterproof WPC Doors & Frames. We also supply Wooden Frames, IS-certified Plywood, Block Boards, Decorative Laminates, and Architectural Hardware.",
+    a: "We manufacture a complete range of doors including Solid Teak Wood Doors, Vastu-compliant Carved Pooja Doors, Natural Veneer Doors, 3core Laminate Doors, Micro-Coated Doors, Factory Primer Doors, PVC Membrane Doors, and 100% Waterproof WPC Doors & Frames. We also supply Mahogany, Salwood & Teakwood Door Frames, IS-certified Plywood, Block Boards, Phenolic Base Laminates, and Architectural Hardware.",
   },
   {
     q: "Do you offer custom sizes, thicknesses, and designs?",
@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: "Which door should I choose for main entrances vs. bedrooms vs. bathrooms?",
-    a: "For main entrances and Pooja rooms, we recommend Solid A-Grade Teak Wood Doors (35mm–45mm). For bedrooms and interior rooms, Veneer Doors, Laminate Doors, Micro Coated Doors, or Memran Doors offer great aesthetics and value. For bathrooms, utility rooms, and balconies, WPC Doors & Frames provide 100% waterproof longevity.",
+    a: "For main entrances and Pooja rooms, we recommend Solid A-Grade Teak Wood Doors (35mm–45mm). For bedrooms and interior rooms, Veneer Doors, Laminate Doors, Micro-Coated Doors, or Membrane Doors offer great aesthetics and value. For bathrooms, utility rooms, and balconies, WPC Doors & Frames provide 100% waterproof longevity.",
   },
   {
     q: "Can you supply doors pre-mortised for locks and hinges?",
@@ -41,12 +41,12 @@ const faqs = [
     a: "Standard laminate, primer, and WPC orders typically ship within 7–14 working days depending on quantity. Custom solid teak, carved Pooja doors, and bespoke PU-polished veneer orders usually take 2–4 weeks for seasoning, carving, pressing, and multi-coat curing.",
   },
   {
-    q: "Do you supply to builders, architects, and interior designers?",
-    a: "Yes. We partner closely with architects, interior designers, builders, and contractors. We provide sample boards, catalogue PDFs, floor-wise batch scheduling, bulk project pricing, and dedicated account coordination.",
+    q: "Do you supply doors, frames, and materials to PGs, hotels, and commercial properties?",
+    a: "Yes — bulk supply for PGs, co-living hostels, hotels, offices, and commercial properties is one of our core specialties. We provide complete packages of doors, wooden & WPC door frames, BWR/BWP plywood, block boards, phenolic base laminates, and architectural hardware with floor-wise delivery and trade pricing.",
   },
   {
     q: "Where is JK Group's showroom and manufacturing facility located?",
-    a: "Our manufacturing facility and showroom are located at Sy #63/3, Near Paramount Sanskruti Public School, Aduru Village, Bidarahalli, Bengaluru - 560049. We deliver across Bengaluru and to project sites throughout South India.",
+    a: "Our manufacturing facility and showroom are located at Sy # 62/3, Near Paramount Sankriti Public School, Aduru Village, Bidarahalli, Bileshivale Main Road, Bengaluru, Karnataka 560049. We deliver across Bengaluru and to project sites throughout South India.",
   },
   {
     q: "How can I get a quotation or visit your showroom?",

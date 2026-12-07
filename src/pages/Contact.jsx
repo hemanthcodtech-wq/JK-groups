@@ -170,7 +170,7 @@ const Contact = () => {
               {
                 icon: <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />,
                 title: "Visit Us",
-                content: "Sy #63/3, Near Paramount Sanskruti Public School, Aduru Village, Bidarahalli, Bengaluru - 560049",
+                content: "Sy # 62/3, Near Paramount Sankriti Public School, Aduru Village, Bidarahalli, Bileshivale Main Road, Bengaluru, Karnataka 560049",
                 link: {
                   href: "https://maps.app.goo.gl/DjEtuXbZuEy96xuk7?g_st=awb",
                   label: "Open in Google Maps →",
@@ -286,6 +286,15 @@ const Contact = () => {
                       </svg>
                     ),
                   },
+                  {
+                    name: "Google Review",
+                    href: "https://g.page/r/CXmVJSWDAHKfEBM/review",
+                    icon: (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
+                      </svg>
+                    ),
+                  },
                 ].map((social) => (
                   <a
                     key={social.name}
@@ -380,9 +389,10 @@ const Contact = () => {
                       <option value="Pooja Doors">Pooja Doors</option>
                       <option value="Veneer Doors">Veneer Doors</option>
                       <option value="Laminate Doors">Laminate Doors</option>
-                      <option value="Micro Coated Doors">Micro Coated Doors</option>
+                      <option value="Micro-Coated Doors">Micro-Coated Doors</option>
                       <option value="Primer Doors">Primer Doors</option>
-                      <option value="Memran Doors">Memran Doors</option>
+                      <option value="Membrane Doors">Membrane Doors</option>
+                      <option value="Plywood and Doors Frames">Plywood and Doors Frames</option>
                       <option value="WPC Doors & Frames">WPC Doors &amp; Frames</option>
                       <option value="Wooden Door Frames">Wooden Door Frames</option>
                       <option value="Plywood & Block Board">Plywood &amp; Block Board</option>
@@ -438,6 +448,55 @@ const Contact = () => {
               </form>
             )}
           </motion.div>
+        </div>
+
+        {/* ── Bulk Supply for PGs, Hotels & Commercial Properties Highlight ── */}
+        <div style={{
+          maxWidth: "1200px",
+          margin: "4rem auto 0",
+          padding: "2rem 2.2rem",
+          borderRadius: "12px",
+          background: "linear-gradient(135deg, #001f3f 0%, #003366 100%)",
+          border: "1.5px solid rgba(200,169,110,0.45)",
+          color: "#fff",
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "1.5rem",
+        }}>
+          <div style={{ maxWidth: "740px" }}>
+            <span style={{
+              display: "inline-block",
+              fontSize: "0.68rem",
+              letterSpacing: "2px",
+              textTransform: "uppercase",
+              color: "#16100a",
+              background: "#c8a96e",
+              padding: "0.25rem 0.7rem",
+              borderRadius: "4px",
+              fontWeight: 800,
+              marginBottom: "0.65rem",
+              fontFamily: "'Montserrat', sans-serif",
+            }}>
+              Commercial &amp; Hospitality Supply
+            </span>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2.8vw, 1.8rem)", color: "#fff", margin: "0 0 0.5rem" }}>
+              We Supply Doors, Door Frames &amp; Materials to PGs, Hotels &amp; Commercial Properties
+            </h2>
+            <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.92rem", lineHeight: 1.7, margin: 0 }}>
+              Need bulk bedroom doors, waterproof bathroom WPC doors, Mahogany / Salwood / Teakwood door frames, plywood, laminates, or locks for an upcoming PG, hotel, or commercial building? Mention your room count in the form above for dedicated project pricing.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918971794949?text=Hello%20JK%20Group%2C%20I%20would%20like%20a%20bulk%20quote%20for%20doors%2C%20frames%20and%20materials%20for%20a%20PG%20%2F%20Hotel%20%2F%20Commercial%20property."
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-orange"
+            style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+          >
+            WhatsApp Bulk Enquiry →
+          </a>
         </div>
 
         {/* ── How We Assist You Strip ── */}
