@@ -240,7 +240,7 @@ export const products = [
     title: "Primer Doors",
     description: "Machine-sanded, high-build factory-primed doors ready for PU, duco, or enamel paint.",
     category: "Doors",
-    image: g8,
+    image: "/primer.png",
     tagline: "A Blank Canvas.",
     fullDescription: "Our Primer Doors provide architects, contractors, and homeowners with a precision-calibrated, factory-primed foundation ready for custom on-site finishing. Each door leaf is constructed with a stable seasoned core and pre-treated with multiple sanded coats of high-build primer for superior topcoat adhesion and uniform absorption.\n\nWhether you plan to finish your doors in rich PU, automotive duco, satin enamel, or wall-matched emulsion, JK Group Primer Doors eliminate uneven grain bleed and significantly cut on-site preparation time while ensuring a crisp, blemish-free final coat.",
     features: [
@@ -259,7 +259,7 @@ export const products = [
       sizes: "Custom",
       application: "Custom-Painted Residential & Commercial Interiors"
     },
-    gallery: alternativeGallery
+    gallery: ["/primer.png", ...alternativeGallery]
   },
   {
     id: 7,
@@ -315,7 +315,7 @@ export const products = [
   },
   {
     id: 14,
-    title: "Plywood and Doors Frames",
+    title: "Plywood",
     description: "BWR & BWP grade 100% Gurjan & Neem plywood paired with seasoned Mahogany, Salwood & Teakwood door frames.",
     category: "Frames",
     image: waterproofDoorImages[0] || imgWpc,
@@ -371,7 +371,7 @@ export const products = [
     title: "Block Board",
     description: "Kiln-seasoned pine and hardwood core block boards built for warp-free wardrobes, tables & long panels.",
     category: "Materials",
-    image: imgBlockBoard,
+    image: "/blockboard.png",
     tagline: "Solid Foundation.",
     fullDescription: "Engineered for long-span furniture and heavy load-bearing applications, JK Group's Block Boards feature tightly packed, kiln-seasoned pine wood and hardwood battens sandwiched between cross-banded face veneers and bonded with high-strength synthetic resin.\n\nUnlike ordinary boards that sag over long spans, our block boards maintain exceptional flatness, dimensional stability, and edge screw-holding capacity—making them the preferred choice for full-height wardrobe shutters, conference tables, bookshelves, and architectural partitions.",
     features: [
@@ -390,7 +390,7 @@ export const products = [
       moisture: "≤ 10% Kiln-Dried",
       application: "Wardrobe Shutters, Tables, Shelves & Partitions"
     },
-    gallery: [imgBlockBoard, ...alternativeGallery]
+    gallery: ["/blockboard.png", imgBlockBoard, ...alternativeGallery]
   },
   {
     id: 11,

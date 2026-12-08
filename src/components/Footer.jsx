@@ -6,7 +6,12 @@ const Footer = () => {
       <div className="footer-content">
         <div className="footer-section">
           <div className="nav-brand" style={{ color: 'white', marginBottom: '1rem' }}>
-            <span style={{ color: '#cc0000' }}>jk</span> JK GROUP
+            <img
+              src="/ologo.png"
+              alt="JK"
+              style={{ height: '36px', width: 'auto', objectFit: 'contain', display: 'block' }}
+            />
+            JK GROUP
           </div>
           <p>
             The leading manufacturing hub for premium luxury wooden doors, frames, and custom interior solutions since 2006.

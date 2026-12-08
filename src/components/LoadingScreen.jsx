@@ -84,23 +84,21 @@ const LoadingScreen = ({ onComplete }) => {
             </motion.p>
 
             {/* Main Brand Logo */}
-            <div style={{ overflow: 'hidden', display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '0.8rem', padding: '1rem' }}>
-              <motion.span
+            <div style={{ overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.9rem', padding: '1rem' }}>
+              <motion.img
+                src="/ologo.png"
+                alt="JK"
                 initial={{ y: '100%', opacity: 0, rotate: -5 }}
                 animate={{ y: '0%', opacity: 1, rotate: 0 }}
                 transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 style={{
-                  fontFamily: "'Playfair Display', serif",
-                  fontSize: 'clamp(4rem, 12vw, 7rem)',
-                  fontWeight: 700, fontStyle: 'italic',
-                  color: '#cc0000', // Official brand red
-                  letterSpacing: '-2px',
-                  lineHeight: 1,
-                  textShadow: '0 0 40px rgba(204,0,0,0.5)',
+                  height: 'clamp(64px, 11vw, 104px)',
+                  width: 'auto',
+                  objectFit: 'contain',
+                  display: 'block',
+                  filter: 'drop-shadow(0 0 24px rgba(204,0,0,0.45))',
                 }}
-              >
-                jk
-              </motion.span>
+              />
               
               <motion.h1
                 initial={{ y: '100%', opacity: 0 }}

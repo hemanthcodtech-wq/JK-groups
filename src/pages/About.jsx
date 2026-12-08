@@ -736,12 +736,13 @@ const About = () => {
             }}
           >
             <img
-              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
-              alt="JK Group craftsmen at work"
+              src="/p1.png"
+              alt="JK Group team member"
               style={{
                 width: "100%",
                 height: "450px",
                 objectFit: "cover",
+                objectPosition: "top center",
                 display: "block",
               }}
             />
@@ -800,6 +801,53 @@ const About = () => {
         </div>
       </div>
 
+      {/* ─── Office & Showroom Interiors ─── */}
+      <div style={{ padding: "var(--py-section) var(--px-main)", backgroundColor: "#fff" }}>
+        <div style={{ maxWidth: "1150px", margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+            <p style={{ fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "3px", color: "var(--primary-orange)", marginBottom: "0.5rem", fontWeight: 600 }}>
+              Aduru, Bidarahalli · Bengaluru
+            </p>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.8rem, 4vw, 2.4rem)", color: "var(--primary-blue)", marginBottom: "0.6rem" }}>
+              Our Office &amp; Showroom Interiors
+            </h2>
+            <p style={{ color: "var(--text-light)", maxWidth: "600px", margin: "0 auto", fontSize: "0.95rem", lineHeight: 1.7 }}>
+              Visit our Bengaluru office and showroom to experience our wood finishes, fluted wall paneling, and custom door craftsmanship in person.
+            </p>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.25rem" }}>
+            {[
+              "/ofcin/WhatsApp Image 2026-12-07 at 3.02.12 PM.jpeg",
+              "/ofcin/WhatsApp Image 2026-12-07 at 3.02.12 PM (1).jpeg",
+              "/ofcin/WhatsApp Image 2026-12-07 at 3.02.12 PM (2).jpeg",
+              "/ofcin/WhatsApp Image 2026-12-07 at 3.02.13 PM.jpeg",
+              "/ofcin/WhatsApp Image 2026-12-07 at 3.02.13 PM (1).jpeg",
+              "/ofcin/WhatsApp Image 2026-12-07 at 3.02.13 PM (2).jpeg",
+              "/ofcin/WhatsApp Image 2026-12-07 at 3.02.14 PM.jpeg",
+            ].map((src, idx) => (
+              <div
+                key={src}
+                style={{
+                  borderRadius: "12px",
+                  overflow: "hidden",
+                  border: "1px solid #e2e8f0",
+                  height: "260px",
+                  background: "#f8fafc",
+                }}
+              >
+                <img
+                  src={src}
+                  alt={`JK Group Office Interior ${idx + 1}`}
+                  loading="lazy"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* ─── Who We Partner With ─── */}
       <div style={{ padding: "var(--py-section) var(--px-main)", backgroundColor: "#f7f9fc", borderTop: "1px solid #e2e8f0" }}>
         <div style={{ maxWidth: "1150px", margin: "0 auto" }}>
@@ -814,7 +862,7 @@ const About = () => {
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: "1.75rem" }}>
             {[
-              { title: "PGs, Hotels & Commercial Properties", desc: "End-to-end bulk supply of durable room doors, waterproof bathroom WPC doors, wooden door frames, plywood, laminates, and locks for PGs, hostels, hotels, and commercial spaces.", cta: "Request Bulk Supply Quote", to: "/contact", highlight: true },
+              { title: "PGs, Hotels & Commercial Properties", desc: "End-to-end bulk supply of durable room doors, waterproof bathroom WPC doors, wooden door frames, plywood, laminates, and locks for PGs, hostels, hotels, building contractors, civil engineers, architects, apartment developers, home construction, and real estate developers.", cta: "Request Bulk Supply Quote", to: "/contact", highlight: true },
               { title: "Homeowners & Luxury Villas", desc: "End-to-end consultation from wood selection and Vastu Pooja door design to custom polishing and site installation.", cta: "Explore Doors", to: "/products" },
               { title: "Architects & Interior Designers", desc: "Custom CNC patterns, book-matched veneers, curated laminate swatches, and sample support tailored to your design boards.", cta: "View Catalogues", to: "/catalogue" },
               { title: "Builders & Developers", desc: "Consistent batch quality, scheduled floor-wise dispatches, competitive trade pricing, and dedicated project coordination.", cta: "Request Trade Quote", to: "/contact" },

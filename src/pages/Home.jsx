@@ -6,9 +6,10 @@ import QuickStats from '../components/QuickStats';
 import SeasoningPlantSection from '../components/SeasoningPlantSection';
 import bannerImg from '../assets/banner.png';
 
-// ─── real gallery images for home preview ───
-const imageModules = import.meta.glob('../gallery/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
-const previewImages = Object.values(imageModules).slice(0, 10);
+// ─── real gallery images for home preview (gallery copy first, then gallery) ───
+const newGalleryModules = import.meta.glob('../gallery copy/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
+const existingGalleryModules = import.meta.glob('../gallery/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
+const previewImages = [...Object.values(newGalleryModules), ...Object.values(existingGalleryModules)].slice(0, 10);
 
 import { products } from '../productsData';
 
@@ -625,7 +626,17 @@ const Home = () => {
               We supply bulk quantities of 3core laminate doors, micro-coated &amp; waterproof WPC doors, Mahogany / Salwood / Teakwood door frames, BWR/BWP plywood, block boards, phenolic base laminates, and architectural hardware tailored for multi-room developments.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-              {['PGs & Co-Living Hostels', 'Hotels & Resorts', 'Commercial Offices & Retail', 'Floor-Wise Bulk Delivery'].map((tag) => (
+              {[
+                'PGs & Co-Living Hostels',
+                'Hotels & Resorts',
+                'Commercial Offices & Retail',
+                'Building Contractors',
+                'Civil Engineers',
+                'Architects',
+                'Apartment Developers',
+                'Home Construction',
+                'Real Estate Developers',
+              ].map((tag) => (
                 <span key={tag} style={{
                   fontSize: '0.75rem',
                   fontWeight: 600,
@@ -697,7 +708,7 @@ const Home = () => {
               desc: 'Our flagship brand — crafted from A-grade teak and premium hardwood. JK Doors represents the finest in luxury door manufacturing with bespoke designs for high-end residences and commercial spaces.',
               accent: '#c8961a',
               bg: 'linear-gradient(135deg, #1c1407 0%, #2e1f0a 100%)',
-              icon: '🪵',
+              logo: '/ologo.png',
             },
             {
               name: 'Rudra Doors',
@@ -705,7 +716,7 @@ const Home = () => {
               desc: 'Rudra Doors delivers solid construction with modern design sensibilities. Built for strength and style, perfect for mid-range residential projects that demand both character and longevity.',
               accent: '#f58634',
               bg: 'linear-gradient(135deg, #1a0c04 0%, #3d1a08 100%)',
-              icon: '🚪',
+              logo: '/rudra.png',
             },
             {
               name: 'Isha Doors',
@@ -713,7 +724,7 @@ const Home = () => {
               desc: 'Isha Doors brings premium aesthetics within reach. High-quality laminate and WPC finishes that look stunning without compromising your budget — ideal for apartments and everyday homes.',
               accent: '#6ea8c8',
               bg: 'linear-gradient(135deg, #060e14 0%, #0d2030 100%)',
-              icon: '✨',
+              logo: '/isha.png',
             },
           ].map((brand, i) => (
             <motion.div
@@ -737,7 +748,18 @@ const Home = () => {
               {/* Decorative corner accent */}
               <div style={{ position: 'absolute', top: 0, right: 0, width: '80px', height: '80px', background: `radial-gradient(circle at top right, ${brand.accent}22, transparent 70%)` }} />
 
-              <div style={{ fontSize: '2rem', marginBottom: '1.2rem' }}>{brand.icon}</div>
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: '#ffffff',
+                borderRadius: '10px',
+                padding: '0.5rem 0.8rem',
+                marginBottom: '1.2rem',
+                height: '64px',
+              }}>
+                <img src={brand.logo} alt={brand.name} style={{ maxHeight: '48px', width: 'auto', objectFit: 'contain', display: 'block' }} />
+              </div>
 
               <h3 style={{
                 fontFamily: "'Playfair Display', serif",

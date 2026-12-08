@@ -5,9 +5,10 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import Typewriter from '../components/Typewriter';
 
-// ─── Import ALL gallery images dynamically ───
-const imageModules = import.meta.glob('../gallery/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
-let images = Object.values(imageModules);
+// ─── Import ALL gallery images dynamically (gallery copy first, then gallery) ───
+const newGalleryModules = import.meta.glob('../gallery copy/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
+const existingGalleryModules = import.meta.glob('../gallery/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
+let images = [...Object.values(newGalleryModules), ...Object.values(existingGalleryModules)];
 
 // Add an extra door image to the end of the array to fill the empty space at the bottom left
 if (images.length > 0) {

@@ -2,6 +2,7 @@ import AnimatedPage from '../components/AnimatedPage';
 import { motion, AnimatePresence } from 'framer-motion';
 import Typewriter from '../components/Typewriter';
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 
 // Import the 4 PDFs
@@ -236,19 +237,24 @@ const CatalogueCard = ({ cat, index, featured = false, onClick }) => {
 const PdfModal = ({ cat, onClose }) => {
   useEffect(() => {
     const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', handleKey);
+    };
   }, [onClose]);
 
-  return (
+  const modalContent = (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.3 }}
       onClick={onClose}
       style={{
-        position: 'fixed', inset: 0, zIndex: 9999,
+        position: 'fixed', inset: 0, zIndex: 10000,
         background: 'rgba(10,7,5,0.97)',
         display: 'flex', flexDirection: 'column',
       }}
@@ -257,8 +263,8 @@ const PdfModal = ({ cat, onClose }) => {
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '1rem 2rem',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem',
+          padding: '0.9rem 1.5rem',
           background: 'rgba(255,255,255,0.03)',
           borderBottom: '1px solid rgba(200,169,110,0.15)',
           flexShrink: 0,
@@ -268,12 +274,32 @@ const PdfModal = ({ cat, onClose }) => {
           <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.65rem', letterSpacing: '3px', textTransform: 'uppercase', color: '#c8a96e', marginBottom: '0.2rem' }}>
             JK Group Catalogue
           </p>
-          <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.2rem', color: 'white', margin: 0 }}>
+          <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.15rem', color: 'white', margin: 0 }}>
             {cat.title}
           </h4>
         </div>
 
-        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          {/* Open in New Tab */}
+          <a
+            href={cat.pdf}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              fontFamily: "'Montserrat', sans-serif",
+              fontSize: '0.72rem', letterSpacing: '1.2px',
+              textTransform: 'uppercase', color: '#1c1510',
+              background: '#c8a96e',
+              textDecoration: 'none', fontWeight: 700,
+              padding: '0.5rem 1.1rem',
+              borderRadius: '2px',
+              display: 'flex', alignItems: 'center', gap: '0.4rem',
+            }}
+          >
+            Open in New Tab ↗
+          </a>
+
           {/* Download */}
           <a
             href={cat.pdf}
@@ -284,11 +310,10 @@ const PdfModal = ({ cat, onClose }) => {
               fontSize: '0.72rem', letterSpacing: '1.5px',
               textTransform: 'uppercase', color: '#c8a96e',
               textDecoration: 'none', fontWeight: 700,
-              padding: '0.5rem 1.2rem',
+              padding: '0.5rem 1.1rem',
               border: '1px solid rgba(200,169,110,0.4)',
               borderRadius: '2px',
               display: 'flex', alignItems: 'center', gap: '0.5rem',
-              transition: 'background 0.3s',
             }}
           >
             ↓ Download
@@ -297,13 +322,13 @@ const PdfModal = ({ cat, onClose }) => {
           {/* Close */}
           <button
             onClick={onClose}
+            aria-label="Close PDF preview"
             style={{
               background: 'none', border: '1px solid rgba(255,255,255,0.15)',
               color: 'rgba(255,255,255,0.7)', fontSize: '1.2rem',
               cursor: 'pointer', borderRadius: '2px',
-              width: '42px', height: '42px',
+              width: '40px', height: '40px',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              transition: 'border-color 0.3s',
             }}
           >
             ✕
@@ -311,19 +336,47 @@ const PdfModal = ({ cat, onClose }) => {
         </div>
       </div>
 
-      {/* PDF Embed */}
+      {/* PDF Embed with Fallback */}
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ flex: 1, overflow: 'hidden' }}
+        style={{ flex: 1, overflow: 'hidden', position: 'relative', background: '#16110c' }}
       >
-        <iframe
-          src={`${cat.pdf}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`}
-          title={cat.title}
-          style={{ width: '100%', height: '100%', border: 'none' }}
-        />
+        <object
+          data={`${cat.pdf}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`}
+          type="application/pdf"
+          style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+        >
+          <iframe
+            src={cat.pdf}
+            title={cat.title}
+            style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+          />
+          <div style={{
+            position: 'absolute', inset: 0,
+            display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+            padding: '2rem', textAlign: 'center', color: '#fff', gap: '1rem',
+          }}>
+            <p style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.4rem', margin: 0 }}>
+              {cat.title}
+            </p>
+            <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '440px', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>
+              Your browser could not display this PDF inline. Use the buttons below to view or download the full catalogue.
+            </p>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <a href={cat.pdf} target="_blank" rel="noreferrer" className="btn btn-orange" style={{ textDecoration: 'none' }}>
+                Open PDF in New Tab ↗
+              </a>
+              <a href={cat.pdf} download className="btn" style={{ textDecoration: 'none', color: '#c8a96e', border: '1px solid rgba(200,169,110,0.5)' }}>
+                ↓ Download PDF
+              </a>
+            </div>
+          </div>
+        </object>
       </div>
     </motion.div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null;
 };
 
 /* ─── Main Page ─── */

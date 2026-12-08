@@ -482,10 +482,10 @@ const Contact = () => {
               Commercial &amp; Hospitality Supply
             </span>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.3rem, 2.8vw, 1.8rem)", color: "#fff", margin: "0 0 0.5rem" }}>
-              We Supply Doors, Door Frames &amp; Materials to PGs, Hotels &amp; Commercial Properties
+              We Supply Doors, Door Frames &amp; Materials to PGs, Hotels, Commercial Properties &amp; Trade Partners
             </h2>
-            <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.92rem", lineHeight: 1.7, margin: 0 }}>
-              Need bulk bedroom doors, waterproof bathroom WPC doors, Mahogany / Salwood / Teakwood door frames, plywood, laminates, or locks for an upcoming PG, hotel, or commercial building? Mention your room count in the form above for dedicated project pricing.
+            <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.92rem", lineHeight: 1.7, margin: "0 0 1rem" }}>
+              Serving PGs, hotels, commercial properties, building contractors, civil engineers, architects, apartment developers, home construction, and real estate developers with bulk room doors, waterproof WPC doors, Mahogany / Salwood / Teakwood frames, plywood, laminates, and locks.
             </p>
           </div>
           <a

@@ -30,7 +30,12 @@ const Navbar = () => {
     <>
       <header className="navbar">
         <Link to="/" className="nav-brand" style={{ textDecoration: 'none' }}>
-          <span>jk</span> JK GROUP
+          <img
+            src="/ologo.png"
+            alt="JK"
+            style={{ height: '36px', width: 'auto', objectFit: 'contain', display: 'block' }}
+          />
+          JK GROUP
         </Link>
 
         <ul className="nav-links">
